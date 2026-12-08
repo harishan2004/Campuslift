@@ -18,6 +18,8 @@ const OpportunityHub = lazy(() => import('./OpportunityHub'))
 const CareerAI = lazy(() => import('./CareerAI'))
 const ScholarConnect = lazy(() => import('./ScholarConnect'))
 const MentorConnect = lazy(() => import('./MentorConnect'))
+// Internal design-system preview (not linked from the navigation)
+const DesignSystem = lazy(() => import('./pages/DesignSystem/DesignSystem'))
 
 function PageLoader({ label = 'Loading' }) {
   return (
@@ -704,6 +706,7 @@ function AppLayout() {
           <Route path="/" element={<Dashboard user={user} />} />
 
           <Route path="/register" element={<Register />} />
+          <Route path="/design" element={<DesignSystem />} />
           
 
           {modules.map((module) => (

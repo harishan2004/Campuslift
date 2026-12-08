@@ -1,0 +1,83 @@
+/* =====================================================
+   CAMPUSLIFT DESIGN TOKENS
+   Single source of truth for the new design system.
+   Prefix: --cl-   (so it can sit beside the older styles)
+===================================================== */
+
+:root {
+  /* ---- Brand colours ---- */
+  --cl-navy: #101b35;
+  --cl-navy-soft: #1a2a4d;
+  --cl-blue: #4169e1;
+  --cl-blue-strong: #2f55c9;
+  --cl-sky: #63b3ed;
+  --cl-green: #18a779;
+  --cl-green-strong: #0f8a63;
+
+  /* ---- Surfaces and text ---- */
+  --cl-bg: #f5f7fb;
+  --cl-surface: #ffffff;
+  --cl-surface-soft: #eef1f7;
+  --cl-border: #e3e8f0;
+  --cl-border-strong: #cfd7e4;
+  --cl-text: #172033;
+  --cl-text-muted: #697386;
+  --cl-text-on-dark: #ffffff;
+  --cl-text-on-dark-muted: #b9c4dc;
+
+  /* ---- Tints (backgrounds for badges, chips, highlights) ---- */
+  --cl-blue-50: #eef2fd;
+  --cl-blue-100: #dde6fa;
+  --cl-sky-50: #eaf5fd;
+  --cl-green-50: #e6f6f0;
+  --cl-amber-50: #fff6e0;
+  --cl-amber-text: #8a5a00;
+  --cl-danger: #d64545;
+  --cl-danger-50: #fdecec;
+
+  /* ---- Typography ---- */
+  --cl-font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --cl-text-xs: 0.75rem;     /* 12px - smallest allowed size */
+  --cl-text-sm: 0.875rem;    /* 14px */
+  --cl-text-md: 1rem;        /* 16px */
+  --cl-text-lg: 1.125rem;    /* 18px */
+  --cl-text-xl: 1.375rem;    /* 22px */
+  --cl-text-2xl: 1.75rem;    /* 28px */
+  --cl-text-3xl: 2.25rem;    /* 36px */
+
+  /* ---- Spacing (4px base) ---- */
+  --cl-space-1: 4px;
+  --cl-space-2: 8px;
+  --cl-space-3: 12px;
+  --cl-space-4: 16px;
+  --cl-space-5: 20px;
+  --cl-space-6: 24px;
+  --cl-space-8: 32px;
+  --cl-space-10: 40px;
+  --cl-space-12: 48px;
+
+  /* ---- Shape ---- */
+  --cl-radius-sm: 8px;
+  --cl-radius-md: 12px;
+  --cl-radius-lg: 16px;
+  --cl-radius-xl: 20px;
+  --cl-radius-pill: 999px;
+
+  /* ---- Elevation ---- */
+  --cl-shadow-sm: 0 1px 2px rgba(16, 27, 53, 0.05);
+  --cl-shadow-md: 0 1px 2px rgba(16, 27, 53, 0.04), 0 8px 24px rgba(16, 27, 53, 0.06);
+  --cl-shadow-lg: 0 4px 8px rgba(16, 27, 53, 0.06), 0 20px 48px rgba(16, 27, 53, 0.14);
+
+  /* ---- Interaction ---- */
+  --cl-ring: 0 0 0 3px rgba(65, 105, 225, 0.35);
+  --cl-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --cl-fast: 140ms;
+  --cl-base: 220ms;
+  --cl-touch: 44px; /* minimum tap target */
+
+  /* ---- Layers ---- */
+  --cl-z-nav: 40;
+  --cl-z-dropdown: 60;
+  --cl-z-modal: 80;
+  --cl-z-toast: 90;
+}
