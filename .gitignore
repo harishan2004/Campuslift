@@ -1,0 +1,50 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment files - never upload secrets
+.env
+.env.*
+!.env.example
+
+# Local backups
+/backups/
+/batch1-backup-*/
+
+# Temporary CSS installation files
+/CampusLift-CSS-Batch1/
+/CampusLift-CSS-Batch1.zip
+/Install-CampusLift-CSS.ps1
+/campuslift-current-css.txt
+/campuslift-latest-code.txt
+/README.txt
+/.gitignore.backup-*
+
+# Local source backups
+/src/*.backup.jsx
+/src/*.before-*.jsx
+
+# Old CSS backup files
+/src/*.before-*.css
+/src/*.backup-*.css
