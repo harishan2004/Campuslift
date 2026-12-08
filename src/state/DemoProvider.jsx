@@ -1,0 +1,101 @@
+import { useMemo, useReducer } from 'react'
+import { DemoContext } from './demoContext'
+import { useToast } from '../components/shared'
+import { INITIAL_CONNECTED, INITIAL_PENDING, POSTS } from '../data/demoData'
+
+// Frontend-only state for the demonstration screens.
+// Nothing is saved: a page refresh resets everything.
+
+const initialState = {
+  userPosts: [],
+  liked: {},
+  saved: {},
+  hidden: {},
+  extraComments: {},
+  connections: {
+    ...Object.fromEntries(INITIAL_CONNECTED.map((id) => [id, 'connected'])),
+    ...Object.fromEntries(INITIAL_PENDING.map((id) => [id, 'pending'])),
+  },
+  joined: { c1: true },
+  savedOpps: {},
+  notificationsRead: false,
+  nextPostNumber: 1,
+}
+
+function toggle(map, key) {
+  const next = { ...map }
+  if (next[key]) delete next[key]
+  else next[key] = true
+  return next
+}
+
+function reducer(state, action) {
+  switch (action.type) {
+    case 'toggleLike':
+      return { ...state, liked: toggle(state.liked, action.id) }
+    case 'toggleSave':
+      return { ...state, saved: toggle(state.saved, action.id) }
+    case 'hidePost':
+      return { ...state, hidden: { ...state.hidden, [action.id]: true } }
+    case 'addPost':
+      return {
+        ...state,
+        userPosts: [{ ...action.post, id: `u${state.nextPostNumber}` }, ...state.userPosts],
+        nextPostNumber: state.nextPostNumber + 1,
+      }
+    case 'addComment': {
+      const list = state.extraComments[action.postId] || []
+      return {
+        ...state,
+        extraComments: { ...state.extraComments, [action.postId]: [...list, action.comment] },
+      }
+    }
+    case 'toggleConnect': {
+      const current = state.connections[action.id]
+      if (current === 'connected') return state // removing connections is not part of this demo
+      const next = { ...state.connections }
+      if (current === 'pending') delete next[action.id]
+      else next[action.id] = 'pending'
+      return { ...state, connections: next }
+    }
+    case 'toggleJoin':
+      return { ...state, joined: toggle(state.joined, action.id) }
+    case 'toggleOpportunity':
+      return { ...state, savedOpps: toggle(state.savedOpps, action.id) }
+    case 'markNotificationsRead':
+      return { ...state, notificationsRead: true }
+    default:
+      return state
+  }
+}
+
+export default function DemoProvider({ children }) {
+  const [state, dispatch] = useReducer(reducer, initialState)
+  const { toast, showToast } = useToast()
+
+  const value = useMemo(() => {
+    const allPosts = [...state.userPosts, ...POSTS].filter((post) => !state.hidden[post.id])
+
+    return {
+      ...state,
+      allPosts,
+      notify: showToast,
+      toggleLike: (id) => dispatch({ type: 'toggleLike', id }),
+      toggleSave: (id) => dispatch({ type: 'toggleSave', id }),
+      hidePost: (id) => dispatch({ type: 'hidePost', id }),
+      addPost: (post) => dispatch({ type: 'addPost', post }),
+      addComment: (postId, comment) => dispatch({ type: 'addComment', postId, comment }),
+      toggleConnect: (id) => dispatch({ type: 'toggleConnect', id }),
+      toggleJoin: (id) => dispatch({ type: 'toggleJoin', id }),
+      toggleOpportunity: (id) => dispatch({ type: 'toggleOpportunity', id }),
+      markNotificationsRead: () => dispatch({ type: 'markNotificationsRead' }),
+    }
+  }, [state, showToast])
+
+  return (
+    <DemoContext.Provider value={value}>
+      {children}
+      {toast}
+    </DemoContext.Provider>
+  )
+}

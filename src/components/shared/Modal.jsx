@@ -10,6 +10,11 @@ const FOCUSABLE =
 export default function Modal({ open, onClose, title, footer, children, width }) {
   const titleId = useId()
   const dialogRef = useRef(null)
+  const onCloseRef = useRef(onClose)
+
+  useEffect(() => {
+    onCloseRef.current = onClose
+  })
 
   useEffect(() => {
     if (!open) return undefined
@@ -23,7 +28,17 @@ export default function Modal({ open, onClose, title, footer, children, width })
     const first = body?.querySelector(FOCUSABLE) || dialogRef.current
     first?.focus()
 
+    // Escape must still close the dialog when the focused control was removed
+    // (focus falls back to <body>), so listen on the document as well.
+    const onDocKey = (event) => {
+      if (event.key === 'Escape' && !dialogRef.current?.contains(document.activeElement)) {
+        onCloseRef.current()
+      }
+    }
+    document.addEventListener('keydown', onDocKey)
+
     return () => {
+      document.removeEventListener('keydown', onDocKey)
       document.body.style.overflow = previousOverflow
       previouslyFocused?.focus?.()
     }

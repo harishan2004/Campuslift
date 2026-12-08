@@ -167,20 +167,20 @@
 
 .cl-icon-btn__badge {
   position: absolute;
-  top: 5px;
-  right: 3px;
-  min-width: 18px;
-  height: 18px;
+  top: 2px;
+  right: 0;
+  box-sizing: border-box;
+  min-width: 20px;
+  height: 20px;
   padding: 0 5px;
+  border: 2px solid var(--cl-surface);
   border-radius: var(--cl-radius-pill);
   background: var(--cl-danger);
   color: #fff;
   font-size: 11px;
   font-weight: 700;
-  line-height: 18px;
+  line-height: 16px;
   text-align: center;
-  border: 2px solid var(--cl-surface);
-  box-sizing: content-box;
 }
 
 /* ---------- Cards ---------- */

@@ -4,12 +4,13 @@ import {
   BrowserRouter,
   Routes,
   Route,
-  NavLink,
   Link,
-  useLocation,
 } from 'react-router-dom'
 
 import { supabase } from './lib/supabase'
+import TopNav from './components/navigation/TopNav'
+import MobileTabBar from './components/navigation/MobileTabBar'
+import DemoProvider from './state/DemoProvider'
 // Each page is its own chunk, so the dashboard loads without downloading
 // every module up front.
 const Login = lazy(() => import('./Login'))
@@ -18,6 +19,8 @@ const OpportunityHub = lazy(() => import('./OpportunityHub'))
 const CareerAI = lazy(() => import('./CareerAI'))
 const ScholarConnect = lazy(() => import('./ScholarConnect'))
 const MentorConnect = lazy(() => import('./MentorConnect'))
+const HomePage = lazy(() => import('./pages/Home/HomePage'))
+const ComingSoon = lazy(() => import('./pages/ComingSoon/ComingSoon'))
 // Internal design-system preview (not linked from the navigation)
 const DesignSystem = lazy(() => import('./pages/DesignSystem/DesignSystem'))
 
@@ -79,122 +82,6 @@ const modules = [
     path: '/mentors',
   },
 ]
-
-// SIDEBAR
-
-const ICONS = {
-  home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
-  book: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5m4-2v12',
-  briefcase: 'M3 8h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 8V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M3 13h18',
-  compass: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm3.5-12.5-2 5-5 2 2-5z',
-  cap: 'M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5',
-  users: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6',
-}
-
-function NavIcon({ name }) {
-  return (
-    <svg
-      className="nav-icon"
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d={ICONS[name]} />
-    </svg>
-  )
-}
-
-const navItems = [
-  { to: '/', label: 'Dashboard', short: 'Home', icon: 'home', end: true },
-  { to: '/skills', label: 'Skill Builder', short: 'Skills', icon: 'book' },
-  { to: '/opportunities', label: 'Opportunities', short: 'Jobs', icon: 'briefcase' },
-  { to: '/career', label: 'CareerAI', short: 'Career', icon: 'compass' },
-  { to: '/scholarships', label: 'Scholarships', short: 'Aid', icon: 'cap' },
-  { to: '/mentors', label: 'Mentors', short: 'Mentors', icon: 'users' },
-]
-
-function Sidebar() {
-  return (
-    <aside className="sidebar">
-      <Link to="/" className="brand" aria-label="CampusLift home">
-        Campus<span>Lift</span>
-      </Link>
-
-      <p className="menu-label">MENU</p>
-
-      <nav aria-label="Main navigation">
-        {navItems.map((item) => (
-          <NavLink key={item.to} to={item.to} end={item.end}>
-            <NavIcon name={item.icon} />
-            <span className="nav-label">{item.label}</span>
-            <span className="nav-short" aria-hidden="true">{item.short}</span>
-          </NavLink>
-        ))}
-      </nav>
-
-      <div className="sidebar-bottom">
-        <p>YOUR JOURNEY STARTS HERE</p>
-        <span>Learn. Develop. Experience. Succeed.</span>
-      </div>
-    </aside>
-  )
-}
-
-// HEADER
-
-function Header({ user, onLogout }) {
-  const location = useLocation()
-
-  const currentModule = modules.find(
-    (module) => module.path === location.pathname
-  )
-
-  const pageName =
-    location.pathname === '/register'
-      ? 'Registration'
-      : currentModule?.name || 'Dashboard'
-
-  return (
-    <header className="topbar">
-      <span className="breadcrumb">
-        Student Portal / {pageName}
-      </span>
-
-      <div className="profile">
-        {user ? (
-          <>
-            <div className="avatar">
-              {(user.user_metadata?.full_name || user.email || 'S')
-                .charAt(0).toUpperCase()}
-            </div>
-            <span>
-              {user.user_metadata?.full_name ||
-                user.email?.split('@')[0] || 'Student'}
-            </span>
-            <button className="register-nav" onClick={onLogout}>
-              Logout
-            </button>
-          </>
-        ) : (
-          <>
-            <Link className="register-nav" to="/login">
-              Login
-            </Link>
-            <Link className="register-nav" to="/register">
-              Join CampusLift
-            </Link>
-          </>
-        )}
-      </div>
-    </header>
-  )
-}
 
 // MINI CALENDAR (uses the real current date)
 
@@ -662,6 +549,16 @@ function Register() {
 
 // MAIN APP LAYOUT
 
+const COMING_SOON = [
+  { path: '/profile', title: 'My Profile', phase: 4, icon: 'user', description: 'Your cover, about, skills, projects, achievements and activity arrive in Phase 4.' },
+  { path: '/network', title: 'My Network', phase: 4, icon: 'users', description: 'Suggested connections, pending requests and student search arrive in Phase 4.' },
+  { path: '/circles', title: 'Campus Circles', phase: 4, icon: 'circles', description: 'Discover and join student communities in Phase 4.' },
+  { path: '/discover', title: 'Discover', phase: 4, icon: 'compass', description: 'Trending projects, events and recommended students arrive in Phase 4.' },
+  { path: '/rides', title: 'Campus Rides', phase: 6, icon: 'car', description: 'Find and offer shared campus rides (frontend demo) in Phase 6.' },
+  { path: '/messages', title: 'Messages', phase: 6, icon: 'message', description: 'Conversations and chat arrive in Phase 6.' },
+  { path: '/notifications', title: 'Notifications', phase: 6, icon: 'bell', description: 'The full notifications screen arrives in Phase 6.' },
+]
+
 function AppLayout() {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -694,56 +591,65 @@ function AppLayout() {
   }
 
   return (
-    <div className="app">
+    <div className="cl-shell">
       <a className="skip-link" href="#main">Skip to content</a>
-      <Sidebar />
+      <TopNav user={user} onLogout={handleLogout} />
 
-      <main className="main-content" id="main">
-        <Header user={user} onLogout={handleLogout} />
-
+      <main className="cl-container" id="main">
         <Suspense fallback={<PageLoader />}>
-        <Routes>
-          <Route path="/" element={<Dashboard user={user} />} />
+          <Routes>
+            <Route path="/" element={<HomePage user={user} />} />
+            <Route path="/dashboard" element={<Dashboard user={user} />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/design" element={<DesignSystem />} />
 
-          <Route path="/register" element={<Register />} />
-          <Route path="/design" element={<DesignSystem />} />
-          
+            {COMING_SOON.map((page) => (
+              <Route
+                key={page.path}
+                path={page.path}
+                element={<ComingSoon {...page} />}
+              />
+            ))}
 
-          {modules.map((module) => (
+            {modules.map((module) => (
+              <Route
+                key={module.path}
+                path={module.path}
+                element={
+                  module.path === '/skills'
+                    ? <SkillBuilder />
+                    : module.path === '/opportunities'
+                      ? <OpportunityHub />
+                      : module.path === '/career'
+                        ? <CareerAI />
+                        : module.path === '/scholarships'
+                          ? <ScholarConnect />
+                          : module.path === '/mentors'
+                            ? <MentorConnect />
+                            : <ModulePage module={module} />
+                }
+              />
+            ))}
+
             <Route
-              key={module.path}
-              path={module.path}
+              path="*"
               element={
-                module.path === '/skills'
-          ? <SkillBuilder />
-          : module.path === '/opportunities'
-            ? <OpportunityHub />
-            : module.path === '/career'
-              ? <CareerAI />
-              : module.path === '/scholarships'
-                ? <ScholarConnect />
-                : module.path === '/mentors'
-                  ? <MentorConnect />
-                  : <ModulePage module={module} />
+                <div className="module-page">
+                  <h1>Page not found</h1>
+                  <Link to="/">Return to Home</Link>
+                </div>
               }
             />
-          ))}
-          <Route
-            path="*"
-            element={
-              <div className="module-page">
-                <h1>Page not found</h1>
-                <Link to="/">Return to Dashboard</Link>
-              </div>
-            }
-          />
-        </Routes>
+          </Routes>
         </Suspense>
-
-        <footer>
-          © 2026 CampusLift. Your journey. Your opportunities. Your future.
-        </footer>
       </main>
+
+      <footer className="cl-footer">
+        <strong>Connect. Grow. Discover. Move.</strong>
+        © 2026 CampusLift. Your journey. Your opportunities. Your future.
+      </footer>
+
+      <MobileTabBar user={user} onLogout={handleLogout} />
     </div>
   )
 }
@@ -754,6 +660,7 @@ function AppLayout() {
 function App() {
   return (
     <BrowserRouter>
+      <DemoProvider>
       <Routes>
         {/* Standalone login page - no dashboard sidebar */}
         <Route
@@ -768,6 +675,7 @@ function App() {
         {/* All other public pages */}
         <Route path="/*" element={<AppLayout />} />
       </Routes>
+      </DemoProvider>
     </BrowserRouter>
   )
 }

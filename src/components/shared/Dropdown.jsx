@@ -13,7 +13,7 @@ const DropdownContext = createContext({ close: () => {} })
 //
 // `trigger` receives { onClick, 'aria-haspopup', 'aria-expanded' } to spread on the button.
 // Children may also be a function: ({ close }) => ...  (useful for custom panels such as notifications).
-export default function Dropdown({ trigger, children, align = 'right', label, panel = false, className = '' }) {
+export default function Dropdown({ trigger, children, align = 'right', label, panel = false, className = '', menuClassName = '' }) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef(null)
   const menuRef = useRef(null)
@@ -81,7 +81,7 @@ export default function Dropdown({ trigger, children, align = 'right', label, pa
         <DropdownContext.Provider value={{ close }}>
           <div
             ref={menuRef}
-            className={`cl-menu cl-menu--${align}`}
+            className={`cl-menu cl-menu--${align} ${menuClassName}`.trim()}
             role={panel ? 'dialog' : 'menu'}
             aria-label={label}
           >

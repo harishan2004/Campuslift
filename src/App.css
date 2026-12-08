@@ -2615,11 +2615,11 @@ footer {
 
 /* ---------- Module pages: align with the app shell ---------- */
 
-.app .skill-builder,
-.app .opportunity-hub,
-.app .career-page,
-.app .scholar-page,
-.app .mentor-page {
+.cl-shell .skill-builder,
+.cl-shell .opportunity-hub,
+.cl-shell .career-page,
+.cl-shell .scholar-page,
+.cl-shell .mentor-page {
   padding: 0 0 28px;
 }
 
