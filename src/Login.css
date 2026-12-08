@@ -686,3 +686,35 @@
     min-height: 46px;
   }
 }
+
+/* ==========================================
+   SINGLE-COLUMN LOGIN ON PHONES AND SMALL TABLETS
+   The two-column card was squeezed to ~180px per side below this width.
+========================================== */
+
+@media (max-width: 860px) {
+  .login-card {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(480px, 100%);
+    min-height: 0;
+  }
+
+  .login-visual {
+    display: none;
+  }
+
+  .mobile-brand {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+
+  .login-form-panel {
+    padding: 28px 22px 26px;
+  }
+
+  .login-input-wrap input,
+  .login-form input {
+    font-size: 16px; /* prevents iOS zoom on focus */
+  }
+}

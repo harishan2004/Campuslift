@@ -1,7 +1,5 @@
-﻿
-import { useState, useEffect } from 'react'
+import { lazy, Suspense, useState, useEffect } from 'react'
 import './App.css'
-import Login from './Login'
 import {
   BrowserRouter,
   Routes,
@@ -12,11 +10,24 @@ import {
 } from 'react-router-dom'
 
 import { supabase } from './lib/supabase'
-import SkillBuilder from './SkillBuilder'
-import OpportunityHub from './OpportunityHub'
-import CareerAI from './CareerAI'
-import ScholarConnect from './ScholarConnect'
-import MentorConnect from './MentorConnect'
+// Each page is its own chunk, so the dashboard loads without downloading
+// every module up front.
+const Login = lazy(() => import('./Login'))
+const SkillBuilder = lazy(() => import('./SkillBuilder'))
+const OpportunityHub = lazy(() => import('./OpportunityHub'))
+const CareerAI = lazy(() => import('./CareerAI'))
+const ScholarConnect = lazy(() => import('./ScholarConnect'))
+const MentorConnect = lazy(() => import('./MentorConnect'))
+
+function PageLoader({ label = 'Loading' }) {
+  return (
+    <div className="page-loader" role="status" aria-live="polite">
+      <span className="page-loader-spinner" aria-hidden="true" />
+      <span>{label}…</span>
+    </div>
+  )
+}
+
 // CAMPUSLIFT MODULES
 
 const modules = [
@@ -24,7 +35,7 @@ const modules = [
     number: '01',
     name: 'Skill Builder',
     description: 'Learn new skills and build practical knowledge.',
-    icon: 'ðŸ“š',
+    icon: '📚',
     color: 'blue',
     action: 'Explore skills',
     path: '/skills',
@@ -33,7 +44,7 @@ const modules = [
     number: '02',
     name: 'OpportunityHub',
     description: 'Discover internships, jobs and real-world projects.',
-    icon: 'ðŸ’¼',
+    icon: '💼',
     color: 'purple',
     action: 'Find opportunities',
     path: '/opportunities',
@@ -42,7 +53,7 @@ const modules = [
     number: '03',
     name: 'CareerAI',
     description: 'Get career guidance and prepare for your future.',
-    icon: 'ðŸŽ¯',
+    icon: '🎯',
     color: 'orange',
     action: 'Explore careers',
     path: '/career',
@@ -51,7 +62,7 @@ const modules = [
     number: '04',
     name: 'ScholarConnect',
     description: 'Discover scholarships and financial support.',
-    icon: 'ðŸŽ“',
+    icon: '🎓',
     color: 'green',
     action: 'Find scholarships',
     path: '/scholarships',
@@ -60,7 +71,7 @@ const modules = [
     number: '05',
     name: 'MentorConnect',
     description: 'Connect with experienced mentors and professionals.',
-    icon: 'ðŸ¤',
+    icon: '🤝',
     color: 'pink',
     action: 'Meet mentors',
     path: '/mentors',
@@ -69,39 +80,60 @@ const modules = [
 
 // SIDEBAR
 
+const ICONS = {
+  home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  book: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5m4-2v12',
+  briefcase: 'M3 8h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 8V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M3 13h18',
+  compass: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm3.5-12.5-2 5-5 2 2-5z',
+  cap: 'M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5',
+  users: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6',
+}
+
+function NavIcon({ name }) {
+  return (
+    <svg
+      className="nav-icon"
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={ICONS[name]} />
+    </svg>
+  )
+}
+
+const navItems = [
+  { to: '/', label: 'Dashboard', short: 'Home', icon: 'home', end: true },
+  { to: '/skills', label: 'Skill Builder', short: 'Skills', icon: 'book' },
+  { to: '/opportunities', label: 'Opportunities', short: 'Jobs', icon: 'briefcase' },
+  { to: '/career', label: 'CareerAI', short: 'Career', icon: 'compass' },
+  { to: '/scholarships', label: 'Scholarships', short: 'Aid', icon: 'cap' },
+  { to: '/mentors', label: 'Mentors', short: 'Mentors', icon: 'users' },
+]
+
 function Sidebar() {
   return (
     <aside className="sidebar">
-      <div className="brand">
+      <Link to="/" className="brand" aria-label="CampusLift home">
         Campus<span>Lift</span>
-      </div>
+      </Link>
 
       <p className="menu-label">MENU</p>
 
-      <nav>
-        <NavLink to="/" end>
-          â–¦ Dashboard
-        </NavLink>
-
-        <NavLink to="/skills">
-          ðŸ“š Skill Builder
-        </NavLink>
-
-        <NavLink to="/opportunities">
-          ðŸ’¼ Opportunities
-        </NavLink>
-
-        <NavLink to="/career">
-          ðŸŽ¯ CareerAI
-        </NavLink>
-
-        <NavLink to="/scholarships">
-          ðŸŽ“ Scholarships
-        </NavLink>
-
-        <NavLink to="/mentors">
-          ðŸ¤ Mentors
-        </NavLink>
+      <nav aria-label="Main navigation">
+        {navItems.map((item) => (
+          <NavLink key={item.to} to={item.to} end={item.end}>
+            <NavIcon name={item.icon} />
+            <span className="nav-label">{item.label}</span>
+            <span className="nav-short" aria-hidden="true">{item.short}</span>
+          </NavLink>
+        ))}
       </nav>
 
       <div className="sidebar-bottom">
@@ -162,6 +194,52 @@ function Header({ user, onLogout }) {
   )
 }
 
+// MINI CALENDAR (uses the real current date)
+
+function MiniCalendar() {
+  const [now] = useState(() => new Date())
+  const year = now.getFullYear()
+  const month = now.getMonth()
+  const firstWeekday = new Date(year, month, 1).getDay()
+  const daysInMonth = new Date(year, month + 1, 0).getDate()
+  const cellCount = Math.ceil((firstWeekday + daysInMonth) / 7) * 7
+
+  const cells = Array.from({ length: cellCount }, (_, index) => {
+    const day = index - firstWeekday + 1
+    return day >= 1 && day <= daysInMonth ? day : null
+  })
+
+  const monthLabel = now
+    .toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+    .toUpperCase()
+
+  return (
+    <section className="calendar-panel" aria-label="Calendar">
+      <div className="right-panel-heading">
+        <h3>Your calendar</h3>
+        <span>{monthLabel}</span>
+      </div>
+      <div className="calendar-week" aria-hidden="true">
+        {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, index) => (
+          <span key={index}>{day}</span>
+        ))}
+      </div>
+      <div className="calendar-days">
+        {cells.map((day, index) => (
+          <span
+            key={index}
+            className={day === now.getDate() ? 'calendar-today' : ''}
+            aria-current={day === now.getDate() ? 'date' : undefined}
+          >
+            {day}
+          </span>
+        ))}
+      </div>
+      <p className="calendar-note">Plan your learning and career goals.</p>
+    </section>
+  )
+}
+
 // DASHBOARD
 
 function Dashboard({ user }) {
@@ -212,7 +290,7 @@ function Dashboard({ user }) {
           </article>
           <article className="stat-card">
             <div className="stat-icon stat-cyan">02</div>
-            <div><strong>âˆž</strong><span>Learning possibilities</span></div>
+            <div><strong>∞</strong><span>Learning possibilities</span></div>
           </article>
           <article className="stat-card">
             <div className="stat-icon stat-navy">03</div>
@@ -240,7 +318,7 @@ function Dashboard({ user }) {
                 <h3>{module.name}</h3>
                 <p>{module.description}</p>
                 <Link to={module.path} className="module-action">
-                  {module.action} <span>â†’</span>
+                  {module.action} <span>→</span>
                 </Link>
               </article>
             ))}
@@ -262,7 +340,7 @@ function Dashboard({ user }) {
               <strong>Build practical skills</strong>
               <span>Explore learning paths and develop new abilities.</span>
             </div>
-            <Link to="/skills" className="learning-link">Explore â†’</Link>
+            <Link to="/skills" className="learning-link">Explore →</Link>
           </div>
 
           <div className="learning-row">
@@ -271,7 +349,7 @@ function Dashboard({ user }) {
               <strong>Discover opportunities</strong>
               <span>Find internships, jobs and real-world projects.</span>
             </div>
-            <Link to="/opportunities" className="learning-link">Explore â†’</Link>
+            <Link to="/opportunities" className="learning-link">Explore →</Link>
           </div>
 
           <div className="learning-row">
@@ -280,7 +358,7 @@ function Dashboard({ user }) {
               <strong>Prepare for your career</strong>
               <span>Get guidance for your future career journey.</span>
             </div>
-            <Link to="/career" className="learning-link">Explore â†’</Link>
+            <Link to="/career" className="learning-link">Explore →</Link>
           </div>
         </section>
       </div>
@@ -301,31 +379,7 @@ function Dashboard({ user }) {
           <p>Learn, connect and create your future with CampusLift.</p>
         </section>
 
-        <section className="calendar-panel">
-          <div className="right-panel-heading">
-            <h3>Your calendar</h3>
-            <span>DEC 2026</span>
-          </div>
-          <div className="calendar-week">
-            {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, index) => (
-              <span key={index}>{day}</span>
-            ))}
-          </div>
-          <div className="calendar-days">
-            {Array.from({ length: 35 }, (_, index) => {
-              const day = index - 0
-              return (
-                <span
-                  key={index}
-                  className={day === 7 ? 'calendar-today' : ''}
-                >
-                  {day < 31 ? day + 1 : ''}
-                </span>
-              )
-            })}
-          </div>
-          <p className="calendar-note">Plan your learning and career goals.</p>
-        </section>
+        <MiniCalendar />
 
         <section className="upcoming-panel">
           <div className="right-panel-heading">
@@ -344,7 +398,7 @@ function Dashboard({ user }) {
             <div><strong>Connect with a mentor</strong><span>MentorConnect</span></div>
           </div>
           <p className="activity-disclaimer">
-            Suggested activities â€” no deadlines have been scheduled yet.
+            Suggested activities — no deadlines have been scheduled yet.
           </p>
         </section>
 
@@ -379,7 +433,7 @@ function ModulePage({ module }) {
       </div>
 
       <Link className="back-link" to="/">
-        â† Back to Dashboard
+        ← Back to Dashboard
       </Link>
     </section>
   )
@@ -593,7 +647,7 @@ function Register() {
           type="submit"
           disabled={loading}
         >
-          {loading ? 'Creating account...' : 'Create Student Account â†’'}
+          {loading ? 'Creating account...' : 'Create Student Account →'}
         </button>
 
         <p className="register-note">
@@ -634,16 +688,18 @@ function AppLayout() {
   }
 
   if (loading) {
-    return <div>Loading CampusLift...</div>
+    return <PageLoader label="Loading CampusLift" />
   }
 
   return (
     <div className="app">
+      <a className="skip-link" href="#main">Skip to content</a>
       <Sidebar />
 
-      <main className="main-content">
+      <main className="main-content" id="main">
         <Header user={user} onLogout={handleLogout} />
 
+        <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<Dashboard user={user} />} />
 
@@ -679,9 +735,10 @@ function AppLayout() {
             }
           />
         </Routes>
+        </Suspense>
 
         <footer>
-          Â© 2026 CampusLift. Your journey. Your opportunities. Your future.
+          © 2026 CampusLift. Your journey. Your opportunities. Your future.
         </footer>
       </main>
     </div>
@@ -696,7 +753,14 @@ function App() {
     <BrowserRouter>
       <Routes>
         {/* Standalone login page - no dashboard sidebar */}
-        <Route path="/login" element={<Login />} />
+        <Route
+          path="/login"
+          element={
+            <Suspense fallback={<PageLoader label="Loading" />}>
+              <Login />
+            </Suspense>
+          }
+        />
 
         {/* All other public pages */}
         <Route path="/*" element={<AppLayout />} />
@@ -706,7 +770,3 @@ function App() {
 }
 
 export default App
-
-
-
-

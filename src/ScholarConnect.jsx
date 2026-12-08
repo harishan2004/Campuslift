@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import './ScholarConnect.css'
 
 const scholarships = [
@@ -167,7 +167,7 @@ function ScholarConnect() {
   }
 
   return (
-    <main className="scholar-page">
+    <div className="scholar-page">
       <section className="scholar-hero">
         <span className="scholar-eyebrow">CAMPUSLIFT SCHOLARCONNECT</span>
         <h1>Find support for your education journey.</h1>
@@ -294,7 +294,7 @@ function ScholarConnect() {
         scholarships. Always confirm details through an official provider
         website before applying.
       </p>
-    </main>
+    </div>
   )
 }
 

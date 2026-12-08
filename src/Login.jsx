@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import './Login.css'
-import studentCharacter from './assets/campuslift-student-character.png'
+import studentCharacter from './assets/campuslift-student-character.webp'
 
 function MailIcon() {
   return (

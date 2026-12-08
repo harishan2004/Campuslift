@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import './CareerAI.css'
 
 const careerPaths = [
@@ -96,7 +96,7 @@ function CareerAI() {
   }
 
   return (
-    <main className="career-page">
+    <div className="career-page">
       <section className="career-hero">
         <span className="career-eyebrow">CAMPUSLIFT CAREERAI</span>
         <h1>Discover a career that matches your interests.</h1>
@@ -197,7 +197,7 @@ function CareerAI() {
         These suggestions are exploratory, not professional career advice,
         guaranteed job matches or predictions from a live AI model.
       </p>
-    </main>
+    </div>
   )
 }
 

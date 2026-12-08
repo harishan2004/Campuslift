@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import './MentorConnect.css'
 
 const mentors = [
@@ -142,7 +142,7 @@ function MentorConnect() {
   }
 
   return (
-    <main className="mentor-page">
+    <div className="mentor-page">
       <section className="mentor-hero">
         <span className="mentor-eyebrow">CAMPUSLIFT MENTORCONNECT</span>
         <h1>Learn from people who have been there.</h1>
@@ -307,7 +307,7 @@ function MentorConnect() {
         CampusLift. They are not verified real people. Connection requests are
         stored only in this browser and are not sent to anyone.
       </p>
-    </main>
+    </div>
   )
 }
 

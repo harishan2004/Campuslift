@@ -169,7 +169,7 @@ function OpportunityHub() {
   }
 
   return (
-    <main className="opportunity-hub">
+    <div className="opportunity-hub">
       <section className="opportunity-hero">
         <span className="opportunity-eyebrow">CAMPUSLIFT OPPORTUNITY HUB</span>
         <h1>Discover opportunities. Shape your future.</h1>
@@ -346,7 +346,7 @@ function OpportunityHub() {
         They are not verified live opportunities and are not open for
         applications.
       </p>
-    </main>
+    </div>
   )
 }
 
