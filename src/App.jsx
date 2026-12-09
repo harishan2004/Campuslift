@@ -20,6 +20,10 @@ const CareerAI = lazy(() => import('./CareerAI'))
 const ScholarConnect = lazy(() => import('./ScholarConnect'))
 const MentorConnect = lazy(() => import('./MentorConnect'))
 const HomePage = lazy(() => import('./pages/Home/HomePage'))
+const ProfilePage = lazy(() => import('./pages/Profile/ProfilePage'))
+const NetworkPage = lazy(() => import('./pages/Network/NetworkPage'))
+const CirclesPage = lazy(() => import('./pages/Circles/CirclesPage'))
+const DiscoverPage = lazy(() => import('./pages/Discover/DiscoverPage'))
 const ComingSoon = lazy(() => import('./pages/ComingSoon/ComingSoon'))
 // Internal design-system preview (not linked from the navigation)
 const DesignSystem = lazy(() => import('./pages/DesignSystem/DesignSystem'))
@@ -550,10 +554,6 @@ function Register() {
 // MAIN APP LAYOUT
 
 const COMING_SOON = [
-  { path: '/profile', title: 'My Profile', phase: 4, icon: 'user', description: 'Your cover, about, skills, projects, achievements and activity arrive in Phase 4.' },
-  { path: '/network', title: 'My Network', phase: 4, icon: 'users', description: 'Suggested connections, pending requests and student search arrive in Phase 4.' },
-  { path: '/circles', title: 'Campus Circles', phase: 4, icon: 'circles', description: 'Discover and join student communities in Phase 4.' },
-  { path: '/discover', title: 'Discover', phase: 4, icon: 'compass', description: 'Trending projects, events and recommended students arrive in Phase 4.' },
   { path: '/rides', title: 'Campus Rides', phase: 6, icon: 'car', description: 'Find and offer shared campus rides (frontend demo) in Phase 6.' },
   { path: '/messages', title: 'Messages', phase: 6, icon: 'message', description: 'Conversations and chat arrive in Phase 6.' },
   { path: '/notifications', title: 'Notifications', phase: 6, icon: 'bell', description: 'The full notifications screen arrives in Phase 6.' },
@@ -602,6 +602,11 @@ function AppLayout() {
             <Route path="/dashboard" element={<Dashboard user={user} />} />
             <Route path="/register" element={<Register />} />
             <Route path="/design" element={<DesignSystem />} />
+            <Route path="/profile" element={<ProfilePage user={user} />} />
+            <Route path="/profile/:studentId" element={<ProfilePage user={user} />} />
+            <Route path="/network" element={<NetworkPage />} />
+            <Route path="/circles" element={<CirclesPage />} />
+            <Route path="/discover" element={<DiscoverPage />} />
 
             {COMING_SOON.map((page) => (
               <Route

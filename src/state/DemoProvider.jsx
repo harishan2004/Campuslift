@@ -1,7 +1,7 @@
 import { useMemo, useReducer } from 'react'
 import { DemoContext } from './demoContext'
 import { useToast } from '../components/shared'
-import { INITIAL_CONNECTED, INITIAL_PENDING, POSTS } from '../data/demoData'
+import { INITIAL_CONNECTED, INITIAL_INCOMING, INITIAL_PENDING, PERSONA, POSTS, PROFILE_START } from '../data/demoData'
 
 // Frontend-only state for the demonstration screens.
 // Nothing is saved: a page refresh resets everything.
@@ -16,6 +16,8 @@ const initialState = {
     ...Object.fromEntries(INITIAL_CONNECTED.map((id) => [id, 'connected'])),
     ...Object.fromEntries(INITIAL_PENDING.map((id) => [id, 'pending'])),
   },
+  incoming: Object.fromEntries(INITIAL_INCOMING.map((id) => [id, true])),
+  profile: PROFILE_START,
   joined: { c1: true },
   savedOpps: {},
   notificationsRead: false,
@@ -58,6 +60,15 @@ function reducer(state, action) {
       else next[action.id] = 'pending'
       return { ...state, connections: next }
     }
+    case 'respondRequest': {
+      const incoming = { ...state.incoming }
+      delete incoming[action.id]
+      const connections = { ...state.connections }
+      if (action.accept) connections[action.id] = 'connected'
+      return { ...state, incoming, connections }
+    }
+    case 'updateProfile':
+      return { ...state, profile: { ...state.profile, ...action.patch } }
     case 'toggleJoin':
       return { ...state, joined: toggle(state.joined, action.id) }
     case 'toggleOpportunity':
@@ -86,6 +97,12 @@ export default function DemoProvider({ children }) {
       addPost: (post) => dispatch({ type: 'addPost', post }),
       addComment: (postId, comment) => dispatch({ type: 'addComment', postId, comment }),
       toggleConnect: (id) => dispatch({ type: 'toggleConnect', id }),
+      connectionTotal:
+        PERSONA.connections +
+        Object.values(state.connections).filter((value) => value === 'connected').length -
+        INITIAL_CONNECTED.length,
+      respondRequest: (id, accept) => dispatch({ type: 'respondRequest', id, accept }),
+      updateProfile: (patch) => dispatch({ type: 'updateProfile', patch }),
       toggleJoin: (id) => dispatch({ type: 'toggleJoin', id }),
       toggleOpportunity: (id) => dispatch({ type: 'toggleOpportunity', id }),
       markNotificationsRead: () => dispatch({ type: 'markNotificationsRead' }),

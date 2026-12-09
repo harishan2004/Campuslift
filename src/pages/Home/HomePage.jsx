@@ -168,7 +168,7 @@ export default function HomePage({ user }) {
             <div className="cl-detail__author">
               <Avatar name={getStudent(detail.authorId).name} size={44} />
               <div>
-                <Link to="/profile" onClick={() => setDetail(null)}>{getStudent(detail.authorId).name}</Link>
+                <Link to={`/profile/${detail.authorId}`} onClick={() => setDetail(null)}>{getStudent(detail.authorId).name}</Link>
                 <span>{getStudent(detail.authorId).university} · {formatAgo(detail.minutesAgo)}</span>
               </div>
             </div>

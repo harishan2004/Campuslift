@@ -56,7 +56,7 @@ export default function PostCard({ post }) {
       <header className="cl-post__head">
         <Avatar name={author.name} size={48} />
         <div className="cl-post__who">
-          <Link to="/profile" className="cl-post__name">
+          <Link to={`/profile/${post.authorId}`} className="cl-post__name">
             {author.name}
             {author.verified && <VerifiedMark size={15} />}
           </Link>

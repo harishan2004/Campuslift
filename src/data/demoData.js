@@ -41,6 +41,53 @@ export const STUDENTS = [
   { id: 's12', name: 'Isha Menon', university: 'Westfield College', course: 'Economics', year: 'Year 3', headline: 'Debate captain · policy nerd', skills: ['Public Speaking', 'Data Analysis', 'Writing'], verified: false },
 ]
 
+// Connection requests the persona has received.
+export const INITIAL_INCOMING = ['s3', 's4', 's11']
+
+// Starting profile content for the persona (all fictional, editable in the demo).
+export const PROFILE_START = {
+  headline: PERSONA.headline,
+  location: PERSONA.location,
+  about:
+    'Third-year computer science student who likes turning small campus problems into small useful apps. I am currently learning accessible front-end development and looking for a summer internship and a hackathon team.',
+  skills: ['React', 'JavaScript', 'Python', 'Figma', 'Public Speaking'],
+}
+
+export const PROFILE_PROJECTS = [
+  { id: 'm1', title: 'StudyBuddy', summary: 'Matches classmates into study groups by course and free time slots.', stack: ['React', 'JavaScript'], status: 'Prototype' },
+  { id: 'm2', title: 'Hostel Menu Planner', summary: 'Weekly mess-menu voting with a simple results dashboard.', stack: ['Python', 'Figma'], status: 'Published' },
+  { id: 'm3', title: 'HackNorth Dashboard', summary: 'Live scoreboard we built for our campus hackathon.', stack: ['React', 'Public Speaking'], status: 'In progress' },
+]
+
+export const PROFILE_ACHIEVEMENTS = [
+  { id: 'a1', title: 'Finalist · Northbridge Hack Night', badge: 'Hackathon', when: 'Oct 2026' },
+  { id: 'a2', title: 'Dean’s list · Semester 4', badge: 'Academic', when: 'May 2026' },
+]
+
+export const PROFILE_EDUCATION = [
+  { id: 'ed1', place: 'Northbridge University', detail: 'B.Tech Computer Science · 2024 to 2028', icon: 'cap' },
+  { id: 'ed2', place: 'Greenfield Senior School', detail: 'Higher secondary · Science stream · 2022 to 2024', icon: 'book' },
+]
+
+// Weighted checklist behind the "profile strength" meter. Total 100.
+export function profileChecklist(profile, extras = {}) {
+  const projects = extras.projects ?? PROFILE_PROJECTS.length
+  const achievements = extras.achievements ?? PROFILE_ACHIEVEMENTS.length
+  return [
+    { id: 'headline', label: 'Add a headline', weight: 12, done: profile.headline.trim().length > 0 },
+    { id: 'about', label: 'Write an About summary', weight: 14, done: profile.about.trim().length > 20 },
+    { id: 'skills', label: 'List at least 5 skills', weight: 14, done: profile.skills.length >= 5 },
+    { id: 'projects', label: 'Showcase a project', weight: 12, done: projects > 0 },
+    { id: 'achievements', label: 'Add an achievement', weight: 10, done: achievements > 0 },
+    { id: 'education', label: 'Add your education', weight: 10, done: true },
+    { id: 'photo', label: 'Add a profile photo (not available in the demo)', weight: 28, done: false },
+  ]
+}
+
+export function profileCompletion(profile) {
+  return profileChecklist(profile).reduce((sum, item) => sum + (item.done ? item.weight : 0), 0)
+}
+
 // Students the persona is already connected with (drives the "My Network" feed filter).
 export const INITIAL_CONNECTED = ['s1', 's2', 's6', 's10']
 // Pending connection requests the persona has already sent.

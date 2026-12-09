@@ -11,7 +11,7 @@ export default function PersonRow({ id }) {
     <div className="cl-person">
       <Avatar name={student.name} size={44} />
       <div className="cl-person__body">
-        <Link to="/profile" className="cl-person__name">
+        <Link to={`/profile/${id}`} className="cl-person__name">
           {student.name}
           {student.verified && <VerifiedMark size={14} />}
         </Link>
