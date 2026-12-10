@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import useModalBehavior from './hooks/useModalBehavior'
 import './ScholarConnect.css'
 
 const scholarships = [
@@ -126,6 +127,7 @@ function ScholarConnect() {
   })
   const [savedOnly, setSavedOnly] = useState(false)
   const [selected, setSelected] = useState(null)
+  const modalRef = useModalBehavior(Boolean(selected), () => setSelected(null))
 
   const filtered = useMemo(() => {
     const query = search.toLowerCase()
@@ -264,8 +266,8 @@ function ScholarConnect() {
 
       {selected && (
         <div className="scholar-modal-backdrop" onClick={() => setSelected(null)}>
-          <section className="scholar-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="scholar-close" onClick={() => setSelected(null)}>×</button>
+          <section className="scholar-modal" ref={modalRef} role="dialog" aria-modal="true" aria-label={selected.name} tabIndex={-1} onClick={(e) => e.stopPropagation()}>
+            <button className="scholar-close" onClick={() => setSelected(null)} aria-label="Close details">×</button>
             <span className="scholar-category">{selected.category}</span>
             <h2>{selected.name}</h2>
             <p className="scholar-provider">{selected.provider}</p>

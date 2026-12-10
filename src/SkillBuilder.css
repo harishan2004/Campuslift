@@ -4,19 +4,19 @@
     max-width: 1200px;
     margin: 0 auto;
     padding: 28px;
-    color: #172b3a;
+    color: var(--cl-text);
   }
   
   .skill-hero {
     padding: 36px;
     border-radius: 20px;
     color: #fff;
-    background: linear-gradient(120deg, #0b1c2d, #123b50);
+    background: linear-gradient(120deg, var(--cl-navy), var(--cl-blue));
     margin-bottom: 24px;
   }
   
   .skill-eyebrow {
-    color: #55d6c2;
+    color: var(--cl-sky);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -30,7 +30,7 @@
   
   .skill-hero p {
     max-width: 650px;
-    color: #d4e2e9;
+    color: var(--cl-text-on-dark-muted);
     line-height: 1.7;
   }
   
@@ -45,7 +45,7 @@
   .skill-progress-panel,
   .skill-path-card {
     background: #fff;
-    border: 1px solid #e6edf1;
+    border: 1px solid var(--cl-border);
     border-radius: 16px;
     padding: 20px;
   }
@@ -53,13 +53,13 @@
   .skill-overview strong {
     display: block;
     font-size: 27px;
-    color: #0b1c2d;
+    color: var(--cl-navy);
   }
   
   .skill-overview span {
     display: block;
     margin-top: 5px;
-    color: #71808b;
+    color: var(--cl-text-muted);
     font-size: 13px;
   }
   
@@ -82,27 +82,25 @@
   }
   
   .skill-progress-heading span {
-    color: #087f72;
+    color: var(--cl-blue-strong);
     font-weight: 700;
   }
   
-  .skill-progress-track,
-  .skill-card-progress {
+  .skill-progress-track {
     height: 9px;
     overflow: hidden;
     border-radius: 20px;
-    background: #eaf0f2;
+    background: var(--cl-surface-soft);
   }
   
   .skill-progress-track {
     margin-top: 16px;
   }
   
-  .skill-progress-track div,
-  .skill-card-progress div {
+  .skill-progress-track div {
     height: 100%;
     border-radius: inherit;
-    background: #00a98f;
+    background: var(--cl-blue);
     transition: width 0.25s ease;
   }
   
@@ -118,15 +116,15 @@
     width: 100%;
     max-width: 380px;
     padding: 12px 15px;
-    border: 1px solid #dce5e9;
+    border: 1px solid var(--cl-border);
     border-radius: 10px;
     font-size: 14px;
     outline: none;
   }
   
   .skill-search:focus {
-    border-color: #00a98f;
-    box-shadow: 0 0 0 3px #00a98f20;
+    border-color: var(--cl-blue);
+    box-shadow: 0 0 0 3px rgba(65,105,225,0.18);
   }
   
   .skill-categories {
@@ -138,17 +136,17 @@
   
   .skill-categories button {
     padding: 9px 15px;
-    border: 1px solid #dce5e9;
+    border: 1px solid var(--cl-border);
     border-radius: 30px;
     background: #fff;
-    color: #52616b;
+    color: var(--cl-text-muted);
     cursor: pointer;
   }
   
   .skill-categories button.active {
     color: #fff;
-    background: #0b1c2d;
-    border-color: #0b1c2d;
+    background: var(--cl-navy);
+    border-color: var(--cl-navy);
   }
   
   .skill-path-grid {
@@ -166,28 +164,28 @@
   
   .skill-path-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 28px #0b1c2d12;
+    box-shadow: 0 10px 28px rgba(16,27,53,0.08);
   }
   
   .skill-category-label {
     align-self: flex-start;
     padding: 5px 10px;
     border-radius: 20px;
-    color: #087f72;
-    background: #e5f7f3;
+    color: var(--cl-blue-strong);
+    background: var(--cl-blue-50);
     font-size: 12px;
     font-weight: 700;
   }
   
   .skill-path-card h3 {
     margin: 0;
-    color: #0b1c2d;
+    color: var(--cl-navy);
     font-size: 19px;
   }
   
   .skill-path-card p {
     margin: 0;
-    color: #71808b;
+    color: var(--cl-text-muted);
     font-size: 14px;
     line-height: 1.6;
   }
@@ -196,12 +194,25 @@
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
-    color: #71808b;
+    color: var(--cl-text-muted);
     font-size: 12px;
   }
   
   .skill-card-progress {
+    display: grid;
+    gap: 6px;
+  }
+
+  .skill-card-progress > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    color: var(--cl-text-muted);
+    font-size: 12px;
+  }
+
+  .skill-card-progress .skill-progress-track {
     height: 6px;
+    margin-top: 0;
   }
   
   .skill-open-button {
@@ -209,20 +220,20 @@
     padding: 11px;
     border: none;
     border-radius: 9px;
-    background: #0b1c2d;
+    background: var(--cl-blue);
     color: #fff;
     font-weight: 600;
     cursor: pointer;
   }
   
   .skill-open-button:hover {
-    background: #087f72;
+    background: var(--cl-blue-strong);
   }
   
   .skill-empty {
     padding: 35px;
     text-align: center;
-    color: #71808b;
+    color: var(--cl-text-muted);
   }
   
   .skill-modal-backdrop {
@@ -233,7 +244,7 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: #071522aa;
+    background: rgba(16,27,53,0.66);
   }
   
   .skill-modal {
@@ -252,18 +263,18 @@
     height: 34px;
     border: none;
     border-radius: 50%;
-    background: #edf2f4;
+    background: var(--cl-surface-soft);
     cursor: pointer;
     font-size: 18px;
   }
   
   .skill-modal h2 {
     margin: 10px 0;
-    color: #0b1c2d;
+    color: var(--cl-navy);
   }
   
   .skill-modal > p {
-    color: #71808b;
+    color: var(--cl-text-muted);
     line-height: 1.6;
   }
   
@@ -278,7 +289,7 @@
     align-items: center;
     gap: 12px;
     padding: 13px;
-    border: 1px solid #e6edf1;
+    border: 1px solid var(--cl-border);
     border-radius: 10px;
     cursor: pointer;
   }
@@ -286,22 +297,22 @@
   .skill-lesson input {
     width: 17px;
     height: 17px;
-    accent-color: #00a98f;
+    accent-color: var(--cl-blue);
   }
   
   .skill-demo-note,
   .skill-disclaimer {
     padding: 13px;
     border-radius: 10px;
-    background: #f0f7f7;
-    color: #52616b;
+    background: var(--cl-bg);
+    color: var(--cl-text-muted);
     font-size: 12px;
     line-height: 1.6;
   }
   
   .skill-disclaimer {
     margin-top: 20px;
-    background: #fff8e9;
+    background: var(--cl-amber-50);
   }
   
   @media (max-width: 700px) {

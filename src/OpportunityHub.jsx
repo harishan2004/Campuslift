@@ -1,5 +1,6 @@
 
 import { useMemo, useState } from 'react'
+import useModalBehavior from './hooks/useModalBehavior'
 import './OpportunityHub.css'
 
 const opportunities = [
@@ -129,6 +130,7 @@ function OpportunityHub() {
     }
   })
   const [selected, setSelected] = useState(null)
+  const modalRef = useModalBehavior(Boolean(selected), () => setSelected(null))
   const [showSavedOnly, setShowSavedOnly] = useState(false)
 
   const filteredOpportunities = useMemo(() => {
@@ -290,6 +292,11 @@ function OpportunityHub() {
         >
           <section
             className="opportunity-modal"
+            ref={modalRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selected.title}
+            tabIndex={-1}
             onClick={(event) => event.stopPropagation()}
           >
             <button

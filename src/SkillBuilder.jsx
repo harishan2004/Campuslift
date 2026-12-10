@@ -1,5 +1,6 @@
 ﻿import { useEffect, useMemo, useState } from 'react'
 import { supabase } from './lib/supabase'
+import useModalBehavior from './hooks/useModalBehavior'
 import './SkillBuilder.css'
 
 const learningPaths = [
@@ -84,6 +85,7 @@ export default function SkillBuilder() {
   const [search, setSearch] = useState('')
   const [progress, setProgress] = useState(readProgress)
   const [selectedPath, setSelectedPath] = useState(null)
+  const modalRef = useModalBehavior(Boolean(selectedPath), () => setSelectedPath(null))
   const [userId, setUserId] = useState(null)
   const [syncStatus, setSyncStatus] = useState('Checking account...')
   const [isLoading, setIsLoading] = useState(true)
@@ -358,6 +360,8 @@ export default function SkillBuilder() {
         <div className="skill-modal-backdrop" onClick={() => setSelectedPath(null)}>
           <section
             className="skill-modal"
+            ref={modalRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-labelledby="skill-modal-title"

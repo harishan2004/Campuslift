@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import useModalBehavior from './hooks/useModalBehavior'
 import './MentorConnect.css'
 
 const mentors = [
@@ -108,6 +109,7 @@ function MentorConnect() {
   const [search, setSearch] = useState('')
   const [expertise, setExpertise] = useState('All')
   const [selected, setSelected] = useState(null)
+  const modalRef = useModalBehavior(Boolean(selected), () => setSelected(null))
   const [requests, setRequests] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('campuslift-mentor-requests') || '[]')
@@ -250,7 +252,7 @@ function MentorConnect() {
 
       {selected && (
         <div className="mentor-modal-backdrop" onClick={() => setSelected(null)}>
-          <section className="mentor-modal" onClick={(event) => event.stopPropagation()}>
+          <section className="mentor-modal" ref={modalRef} role="dialog" aria-modal="true" aria-label={`${selected.name} profile`} tabIndex={-1} onClick={(event) => event.stopPropagation()}>
             <button
               className="mentor-close"
               onClick={() => setSelected(null)}
