@@ -4,13 +4,13 @@ import {
   BrowserRouter,
   Routes,
   Route,
-  Link,
 } from 'react-router-dom'
 
 import { supabase } from './lib/supabase'
 import TopNav from './components/navigation/TopNav'
 import MobileTabBar from './components/navigation/MobileTabBar'
 import DemoProvider from './state/DemoProvider'
+import { MODULES as modules } from './pages/Dashboard/modules'
 // Each page is its own chunk, so the dashboard loads without downloading
 // every module up front.
 const Login = lazy(() => import('./Login'))
@@ -19,6 +19,8 @@ const OpportunityHub = lazy(() => import('./OpportunityHub'))
 const CareerAI = lazy(() => import('./CareerAI'))
 const ScholarConnect = lazy(() => import('./ScholarConnect'))
 const MentorConnect = lazy(() => import('./MentorConnect'))
+const DashboardPage = lazy(() => import('./pages/Dashboard/DashboardPage'))
+const NotFound = lazy(() => import('./pages/NotFound/NotFound'))
 const HomePage = lazy(() => import('./pages/Home/HomePage'))
 const ProfilePage = lazy(() => import('./pages/Profile/ProfilePage'))
 const NetworkPage = lazy(() => import('./pages/Network/NetworkPage'))
@@ -36,301 +38,6 @@ function PageLoader({ label = 'Loading' }) {
       <span className="page-loader-spinner" aria-hidden="true" />
       <span>{label}…</span>
     </div>
-  )
-}
-
-// CAMPUSLIFT MODULES
-
-const modules = [
-  {
-    number: '01',
-    name: 'Skill Builder',
-    description: 'Learn new skills and build practical knowledge.',
-    icon: '📚',
-    color: 'blue',
-    action: 'Explore skills',
-    path: '/skills',
-  },
-  {
-    number: '02',
-    name: 'OpportunityHub',
-    description: 'Discover internships, jobs and real-world projects.',
-    icon: '💼',
-    color: 'purple',
-    action: 'Find opportunities',
-    path: '/opportunities',
-  },
-  {
-    number: '03',
-    name: 'CareerAI',
-    description: 'Get career guidance and prepare for your future.',
-    icon: '🎯',
-    color: 'orange',
-    action: 'Explore careers',
-    path: '/career',
-  },
-  {
-    number: '04',
-    name: 'ScholarConnect',
-    description: 'Discover scholarships and financial support.',
-    icon: '🎓',
-    color: 'green',
-    action: 'Find scholarships',
-    path: '/scholarships',
-  },
-  {
-    number: '05',
-    name: 'MentorConnect',
-    description: 'Connect with experienced mentors and professionals.',
-    icon: '🤝',
-    color: 'pink',
-    action: 'Meet mentors',
-    path: '/mentors',
-  },
-]
-
-// MINI CALENDAR (uses the real current date)
-
-function MiniCalendar() {
-  const [now] = useState(() => new Date())
-  const year = now.getFullYear()
-  const month = now.getMonth()
-  const firstWeekday = new Date(year, month, 1).getDay()
-  const daysInMonth = new Date(year, month + 1, 0).getDate()
-  const cellCount = Math.ceil((firstWeekday + daysInMonth) / 7) * 7
-
-  const cells = Array.from({ length: cellCount }, (_, index) => {
-    const day = index - firstWeekday + 1
-    return day >= 1 && day <= daysInMonth ? day : null
-  })
-
-  const monthLabel = now
-    .toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
-    .toUpperCase()
-
-  return (
-    <section className="calendar-panel" aria-label="Calendar">
-      <div className="right-panel-heading">
-        <h3>Your calendar</h3>
-        <span>{monthLabel}</span>
-      </div>
-      <div className="calendar-week" aria-hidden="true">
-        {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, index) => (
-          <span key={index}>{day}</span>
-        ))}
-      </div>
-      <div className="calendar-days">
-        {cells.map((day, index) => (
-          <span
-            key={index}
-            className={day === now.getDate() ? 'calendar-today' : ''}
-            aria-current={day === now.getDate() ? 'date' : undefined}
-          >
-            {day}
-          </span>
-        ))}
-      </div>
-      <p className="calendar-note">Plan your learning and career goals.</p>
-    </section>
-  )
-}
-
-// DASHBOARD
-
-function Dashboard({ user }) {
-  const studentName =
-    user?.user_metadata?.full_name ||
-    user?.email?.split('@')[0] ||
-    'Student'
-
-  return (
-    <div className="dashboard-layout">
-      <div className="dashboard-main">
-
-        <section className="dashboard-welcome">
-          <div className="welcome-copy">
-            <span className="dashboard-eyebrow">YOUR JOURNEY STARTS HERE</span>
-            <h1>Welcome back, {studentName}!</h1>
-            <p>
-              Your future is full of possibilities. Continue learning,
-              discover opportunities and take the next step towards your career.
-            </p>
-            <button
-              className="dashboard-primary"
-              onClick={() =>
-                document.getElementById('campus-modules')?.scrollIntoView({
-                  behavior: 'smooth',
-                })
-              }
-            >
-              Explore your student hub
-            </button>
-          </div>
-
-          <div className="welcome-illustration">
-            <div className="illustration-orbit orbit-one"></div>
-            <div className="illustration-orbit orbit-two"></div>
-            <div className="illustration-cap">CL</div>
-            <div className="illustration-book">LEARN</div>
-            <div className="illustration-caption">
-              Learn today. Lead tomorrow.
-            </div>
-          </div>
-        </section>
-
-        <section className="dashboard-stats">
-          <article className="stat-card">
-            <div className="stat-icon stat-blue">01</div>
-            <div><strong>05</strong><span>Student modules</span></div>
-          </article>
-          <article className="stat-card">
-            <div className="stat-icon stat-cyan">02</div>
-            <div><strong>∞</strong><span>Learning possibilities</span></div>
-          </article>
-          <article className="stat-card">
-            <div className="stat-icon stat-navy">03</div>
-            <div><strong>1</strong><span>Connected student hub</span></div>
-          </article>
-        </section>
-
-        <section className="dashboard-section" id="campus-modules">
-          <div className="dashboard-section-heading">
-            <div>
-              <span className="dashboard-eyebrow">EXPLORE CAMPUSLIFT</span>
-              <h2>Your student hub</h2>
-              <p>Everything you need, connected in one place.</p>
-            </div>
-            <span className="section-count">05 MODULES</span>
-          </div>
-
-          <div className="dashboard-module-grid">
-            {modules.map((module) => (
-              <article className="dashboard-module-card" key={module.number}>
-                <div className={`dashboard-module-icon ${module.color}`}>
-                  {module.number}
-                </div>
-                <span className="module-number">MODULE {module.number}</span>
-                <h3>{module.name}</h3>
-                <p>{module.description}</p>
-                <Link to={module.path} className="module-action">
-                  {module.action} <span>→</span>
-                </Link>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="learning-panel">
-          <div className="dashboard-section-heading">
-            <div>
-              <span className="dashboard-eyebrow">YOUR DEVELOPMENT</span>
-              <h2>Your learning journey</h2>
-              <p>Your next steps towards personal and professional growth.</p>
-            </div>
-          </div>
-
-          <div className="learning-row">
-            <div className="learning-symbol">SB</div>
-            <div className="learning-details">
-              <strong>Build practical skills</strong>
-              <span>Explore learning paths and develop new abilities.</span>
-            </div>
-            <Link to="/skills" className="learning-link">Explore →</Link>
-          </div>
-
-          <div className="learning-row">
-            <div className="learning-symbol opportunity-symbol">OH</div>
-            <div className="learning-details">
-              <strong>Discover opportunities</strong>
-              <span>Find internships, jobs and real-world projects.</span>
-            </div>
-            <Link to="/opportunities" className="learning-link">Explore →</Link>
-          </div>
-
-          <div className="learning-row">
-            <div className="learning-symbol career-symbol">CA</div>
-            <div className="learning-details">
-              <strong>Prepare for your career</strong>
-              <span>Get guidance for your future career journey.</span>
-            </div>
-            <Link to="/career" className="learning-link">Explore →</Link>
-          </div>
-        </section>
-      </div>
-
-      <aside className="dashboard-right">
-
-        <section className="student-visual-card">
-          <span className="dashboard-eyebrow">CAMPUSLIFT COMMUNITY</span>
-          <div className="student-visual-art">
-            <div className="visual-circle visual-circle-one"></div>
-            <div className="visual-circle visual-circle-two"></div>
-            <div className="visual-person">CL</div>
-            <div className="visual-floating visual-float-one">SKILLS</div>
-            <div className="visual-floating visual-float-two">CAREER</div>
-            <div className="visual-floating visual-float-three">IDEAS</div>
-          </div>
-          <h3>Your potential has no limits.</h3>
-          <p>Learn, connect and create your future with CampusLift.</p>
-        </section>
-
-        <MiniCalendar />
-
-        <section className="upcoming-panel">
-          <div className="right-panel-heading">
-            <h3>Upcoming activities</h3>
-          </div>
-          <div className="upcoming-item">
-            <div className="upcoming-icon">SB</div>
-            <div><strong>Explore a new skill</strong><span>Skill Builder</span></div>
-          </div>
-          <div className="upcoming-item">
-            <div className="upcoming-icon upcoming-cyan">OH</div>
-            <div><strong>Find an opportunity</strong><span>OpportunityHub</span></div>
-          </div>
-          <div className="upcoming-item">
-            <div className="upcoming-icon upcoming-navy">MC</div>
-            <div><strong>Connect with a mentor</strong><span>MentorConnect</span></div>
-          </div>
-          <p className="activity-disclaimer">
-            Suggested activities — no deadlines have been scheduled yet.
-          </p>
-        </section>
-
-      </aside>
-    </div>
-  )
-}
-// MODULE PAGES
-
-function ModulePage({ module }) {
-  return (
-    <section className="module-page">
-      <div className={`module-icon ${module.color}`}>
-        {module.icon}
-      </div>
-
-      <span className="module-number">
-        CAMPUSLIFT MODULE {module.number}
-      </span>
-
-      <h1>{module.name}</h1>
-
-      <p>{module.description}</p>
-
-      <div className="coming-soon">
-        <h2>Something exciting is coming!</h2>
-
-        <p>
-          We're preparing this section of CampusLift.
-          The features and services will be developed step by step.
-        </p>
-      </div>
-
-      <Link className="back-link" to="/">
-        ← Back to Dashboard
-      </Link>
-    </section>
   )
 }
 
@@ -427,6 +134,16 @@ function Register() {
 
   return (
     <section className="register-page">
+      <aside className="register-aside" aria-label="Why join CampusLift">
+        <h2>Connect. Grow. Discover. Move.</h2>
+        <ul>
+          <li>Build skills with guided learning paths</li>
+          <li>Find internships, scholarships and mentors</li>
+          <li>Meet students and join campus circles</li>
+          <li>Share rides across campus</li>
+        </ul>
+      </aside>
+      <div className="register-main">
       <div className="register-heading">
         <span>JOIN CAMPUSLIFT</span>
 
@@ -439,9 +156,9 @@ function Register() {
       </div>
 
       <form className="register-form" onSubmit={handleSubmit}>
-        <label htmlFor="fullName">Full name</label>
-
-        <input
+        <div className="register-field">
+          <label htmlFor="fullName">Full name</label>
+          <input
           id="fullName"
           name="fullName"
           value={form.fullName}
@@ -450,10 +167,11 @@ function Register() {
           autoComplete="name"
           required
         />
+        </div>
 
-        <label htmlFor="email">Email address</label>
-
-        <input
+        <div className="register-field">
+          <label htmlFor="email">Email address</label>
+          <input
           id="email"
           type="email"
           name="email"
@@ -463,10 +181,11 @@ function Register() {
           autoComplete="email"
           required
         />
+        </div>
 
-        <label htmlFor="university">University / College</label>
-
-        <input
+        <div className="register-field">
+          <label htmlFor="university">University / College</label>
+          <input
           id="university"
           name="university"
           value={form.university}
@@ -474,10 +193,11 @@ function Register() {
           placeholder="Enter your institution"
           required
         />
+        </div>
 
-        <label htmlFor="country">Country</label>
-
-        <input
+        <div className="register-field">
+          <label htmlFor="country">Country</label>
+          <input
           id="country"
           name="country"
           value={form.country}
@@ -485,10 +205,11 @@ function Register() {
           placeholder="Enter your country"
           required
         />
+        </div>
 
-        <label htmlFor="studyLevel">Current study level</label>
-
-        <select
+        <div className="register-field register-field--wide">
+          <label htmlFor="studyLevel">Current study level</label>
+          <select
           id="studyLevel"
           name="studyLevel"
           value={form.studyLevel}
@@ -502,10 +223,11 @@ function Register() {
           <option value="Recent Graduate">Recent Graduate</option>
           <option value="Other">Other</option>
         </select>
+        </div>
 
-        <label htmlFor="password">Password</label>
-
-        <input
+        <div className="register-field">
+          <label htmlFor="password">Password</label>
+          <input
           id="password"
           type="password"
           name="password"
@@ -516,10 +238,11 @@ function Register() {
           minLength={8}
           required
         />
+        </div>
 
-        <label htmlFor="confirmPassword">Confirm password</label>
-
-        <input
+        <div className="register-field">
+          <label htmlFor="confirmPassword">Confirm password</label>
+          <input
           id="confirmPassword"
           type="password"
           name="confirmPassword"
@@ -530,6 +253,7 @@ function Register() {
           minLength={8}
           required
         />
+        </div>
 
         {message && (
           <p className="register-message" role="status">
@@ -549,6 +273,7 @@ function Register() {
           By registering, you agree to our Terms and Privacy Policy.
         </p>
       </form>
+      </div>
     </section>
   )
 }
@@ -595,7 +320,7 @@ function AppLayout() {
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<HomePage user={user} />} />
-            <Route path="/dashboard" element={<Dashboard user={user} />} />
+            <Route path="/dashboard" element={<DashboardPage user={user} />} />
             <Route path="/register" element={<Register />} />
             <Route path="/design" element={<DesignSystem />} />
             <Route path="/profile" element={<ProfilePage user={user} />} />
@@ -623,20 +348,12 @@ function AppLayout() {
                           ? <ScholarConnect />
                           : module.path === '/mentors'
                             ? <MentorConnect />
-                            : <ModulePage module={module} />
+                            : <NotFound />
                 }
               />
             ))}
 
-            <Route
-              path="*"
-              element={
-                <div className="module-page">
-                  <h1>Page not found</h1>
-                  <Link to="/">Return to Home</Link>
-                </div>
-              }
-            />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>

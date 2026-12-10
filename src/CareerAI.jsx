@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import './CareerAI.css'
+import { Badge, Button, Card, CardHeader, DemoNote, EmptyState, Field } from './components/shared'
+import { PageHeader } from './components/browse/Browse'
+import './pages/Modules/Modules.css'
 
 const careerPaths = [
   {
@@ -96,107 +98,59 @@ function CareerAI() {
   }
 
   return (
-    <div className="career-page">
-      <section className="career-hero">
-        <span className="career-eyebrow">CAMPUSLIFT CAREERAI</span>
-        <h1>Discover a career that matches your interests.</h1>
-        <p>
-          Explore career paths, understand the skills required and get
-          practical steps to begin your professional journey.
-        </p>
-      </section>
+    <div className="cl-mod">
+      <PageHeader
+        eyebrow="CareerAI"
+        title="Discover a career that matches your interests."
+        subtitle="Explore career paths, understand the skills required and get practical steps to begin your professional journey."
+      />
+      <DemoNote>CareerAI currently uses predefined educational recommendations. These suggestions are exploratory, not professional career advice, guaranteed job matches or predictions from a live AI model.</DemoNote>
 
-      <section className="career-assessment">
-        <div className="career-section-heading">
-          <span>01 / YOUR PROFILE</span>
-          <h2>Let's understand your goals</h2>
-          <p>Answer three simple questions to explore suitable career paths.</p>
+      <div className="cl-browse">
+        <aside className="cl-browse__filters" aria-label="Your goals">
+          <CardHeader title="Let's understand your goals" as="h2" />
+          <p className="cl-muted">Answer three simple questions to explore suitable career paths.</p>
+          <form onSubmit={exploreCareers} className="career-form">
+            <Field as="select" label="What interests you most?" value={interest} onChange={(e) => setInterest(e.target.value)}>
+              <option>Technology</option><option>Business</option><option>Design</option><option>Communication</option>
+            </Field>
+            <Field as="select" label="What is your current skill level?" value={level} onChange={(e) => setLevel(e.target.value)}>
+              <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+            </Field>
+            <Field as="select" label="What is your main goal?" value={goal} onChange={(e) => setGoal(e.target.value)}>
+              <option>Employment</option><option>Higher Studies</option><option>Freelancing</option><option>Entrepreneurship</option>
+            </Field>
+            <Button type="submit" iconRight="chevron-right" block>Explore my career paths</Button>
+          </form>
+        </aside>
+
+        <div className="cl-browse__main">
+          {results.length > 0 ? (
+            <>
+              <p className="cl-muted" role="status">
+                {results.length} career path{results.length > 1 ? 's' : ''} based on your interest in {interest.toLowerCase()} and your goal of {goal.toLowerCase()}. Your selected level is {level.toLowerCase()}.
+              </p>
+              <div className="cl-careers">
+                {results.map((career) => (
+                  <Card as="article" key={career.title}>
+                    <Badge tone="blue">{career.field}</Badge>
+                    <h3 className="cl-career__title">{career.title}</h3>
+                    <p className="cl-career__desc">{career.description}</p>
+                    <h4 className="cl-career__sub">Skills to develop</h4>
+                    <ul className="cl-listing__tags">{career.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
+                    <h4 className="cl-career__sub">Your suggested starting plan</h4>
+                    <ol className="cl-steps">
+                      {career.steps.map((step) => <li key={step}>{step}</li>)}
+                    </ol>
+                  </Card>
+                ))}
+              </div>
+            </>
+          ) : (
+            <EmptyState icon="sparkle" title="Your career exploration starts here" text="Complete the short assessment to see career paths and suggested next steps." />
+          )}
         </div>
-
-        <form onSubmit={exploreCareers} className="career-form">
-          <label>
-            What interests you most?
-            <select value={interest} onChange={(e) => setInterest(e.target.value)}>
-              <option>Technology</option>
-              <option>Business</option>
-              <option>Design</option>
-              <option>Communication</option>
-            </select>
-          </label>
-
-          <label>
-            What is your current skill level?
-            <select value={level} onChange={(e) => setLevel(e.target.value)}>
-              <option>Beginner</option>
-              <option>Intermediate</option>
-              <option>Advanced</option>
-            </select>
-          </label>
-
-          <label>
-            What is your main goal?
-            <select value={goal} onChange={(e) => setGoal(e.target.value)}>
-              <option>Employment</option>
-              <option>Higher Studies</option>
-              <option>Freelancing</option>
-              <option>Entrepreneurship</option>
-            </select>
-          </label>
-
-          <button type="submit">Explore my career paths →</button>
-        </form>
-      </section>
-
-      {results.length > 0 && (
-        <section className="career-results">
-          <div className="career-section-heading">
-            <span>02 / YOUR EXPLORATION RESULTS</span>
-            <h2>Career paths to explore</h2>
-            <p>
-              Based on your interest in {interest.toLowerCase()} and your goal
-              of {goal.toLowerCase()}. Your selected level is {level.toLowerCase()}.
-            </p>
-          </div>
-
-          <div className="career-grid">
-            {results.map((career) => (
-              <article className="career-card" key={career.title}>
-                <span className="career-field">{career.field}</span>
-                <h3>{career.title}</h3>
-                <p>{career.description}</p>
-
-                <h4>Skills to develop</h4>
-                <div className="career-skills">
-                  {career.skills.map((skill) => (
-                    <span key={skill}>{skill}</span>
-                  ))}
-                </div>
-
-                <h4>Your suggested starting plan</h4>
-                <ol>
-                  {career.steps.map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
-                </ol>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {results.length === 0 && (
-        <section className="career-empty">
-          <div>✦</div>
-          <h3>Your career exploration starts here</h3>
-          <p>Complete the short assessment to see career paths and suggested next steps.</p>
-        </section>
-      )}
-
-      <p className="career-disclaimer">
-        CareerAI currently uses predefined educational recommendations.
-        These suggestions are exploratory, not professional career advice,
-        guaranteed job matches or predictions from a live AI model.
-      </p>
+      </div>
     </div>
   )
 }

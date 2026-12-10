@@ -1,7 +1,8 @@
 ﻿import { useEffect, useMemo, useState } from 'react'
 import { supabase } from './lib/supabase'
-import useModalBehavior from './hooks/useModalBehavior'
-import './SkillBuilder.css'
+import { Badge, Button, Card, DemoNote, EmptyState, Modal, ProgressBar, SearchInput } from './components/shared'
+import { BrowseLayout, FilterGroup, ListingCard, PageHeader, ResultsBar } from './components/browse/Browse'
+import './pages/Modules/Modules.css'
 
 const learningPaths = [
   {
@@ -85,7 +86,6 @@ export default function SkillBuilder() {
   const [search, setSearch] = useState('')
   const [progress, setProgress] = useState(readProgress)
   const [selectedPath, setSelectedPath] = useState(null)
-  const modalRef = useModalBehavior(Boolean(selectedPath), () => setSelectedPath(null))
   const [userId, setUserId] = useState(null)
   const [syncStatus, setSyncStatus] = useState('Checking account...')
   const [isLoading, setIsLoading] = useState(true)
@@ -235,182 +235,103 @@ export default function SkillBuilder() {
     ? Math.round((completedLessons / totalLessons) * 100)
     : 0
 
+  const LOOK = {
+    Technology: { icon: 'code', theme: 'ocean' },
+    Business: { icon: 'briefcase', theme: 'sunset' },
+    Design: { icon: 'sparkle', theme: 'violet' },
+    Communication: { icon: 'message', theme: 'forest' },
+  }
+  const pathPercent = (path) => Math.round((getCompleted(path.id) / path.lessons.length) * 100)
+  const reset = () => {
+    setSearch('')
+    setCategory('All')
+  }
+
+  const filters = (
+    <>
+      <SearchInput label="Search learning paths" placeholder="Search skills and paths" value={search} onChange={setSearch} />
+      <FilterGroup title="Category" name="skill-category" options={categories} value={category} onChange={setCategory} />
+    </>
+  )
+
   return (
-    <section className="skill-builder">
-      <div className="skill-hero">
-        <span className="skill-eyebrow">CAMPUSLIFT · MODULE 01</span>
-        <h1>Build skills. Shape your future.</h1>
-        <p>
-          Explore practical learning paths, develop new abilities
-          and track your progress as you learn.
-        </p>
+    <div className="cl-mod">
+      <PageHeader
+        eyebrow="Skill Builder"
+        title="Build skills. Shape your future."
+        subtitle="Explore practical learning paths, develop new abilities and track your progress as you learn."
+        stats={[
+          { value: learningPaths.length, label: 'Learning paths' },
+          { value: completedLessons, label: 'Lessons done' },
+          { value: `${overallProgress}%`, label: 'Overall' },
+        ]}
+      />
 
-        <div className="skill-overview">
-          <div>
-            <strong>{learningPaths.length}</strong>
-            <span>Learning paths</span>
-          </div>
-          <div>
-            <strong>{completedLessons}</strong>
-            <span>Lessons completed</span>
-          </div>
-          <div>
-            <strong>{overallProgress}%</strong>
-            <span>Overall progress</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="skill-progress-panel">
-        <div className="skill-progress-heading">
-          <div>
-            <h2>Your learning progress</h2>
-            <p>Every completed lesson brings you one step forward.</p>
-          </div>
-          <strong>{overallProgress}%</strong>
-        </div>
-
-        <div className="skill-progress-track">
-          <div style={{ width: `${overallProgress}%` }} />
-        </div>
-        <p className="skill-sync-status" role="status">
+      <Card>
+        <ProgressBar label="Your learning progress" value={overallProgress} />
+        <p className="cl-muted" role="status" style={{ marginTop: 'var(--cl-space-2)' }}>
           {isLoading ? 'Loading...' : syncStatus}
         </p>
-      </div>
+      </Card>
 
-      <div className="skill-library">
-        <div className="skill-library-heading">
-          <div>
-            <span className="skill-eyebrow">EXPLORE AND LEARN</span>
-            <h2>Learning paths</h2>
-          </div>
-          <span>{filteredPaths.length} paths available</span>
-        </div>
-
-        <input
-          className="skill-search"
-          type="search"
-          placeholder="Search skills and learning paths..."
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-        />
-
-        <div className="skill-categories">
-          {categories.map((item) => (
-            <button
-              key={item}
-              className={category === item ? 'selected' : ''}
-              onClick={() => setCategory(item)}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
-
-        <div className="skill-path-grid">
-          {filteredPaths.map((path) => {
-            const completed = getCompleted(path.id)
-            const percentage = Math.round(
-              (completed / path.lessons.length) * 100
-            )
-
-            return (
-              <article className="skill-path-card" key={path.id}>
-                <span className="skill-category-label">{path.category}</span>
-                <h3>{path.title}</h3>
-                <p>{path.description}</p>
-
-                <div className="skill-path-meta">
-                  <span>{path.level}</span>
-                  <span>{path.duration}</span>
-                  <span>{path.lessons.length} lessons</span>
-                </div>
-
-                <div className="skill-card-progress">
-                  <div>
-                    <span>Your progress</span>
-                    <strong>{percentage}%</strong>
-                  </div>
-                  <div className="skill-progress-track">
-                    <div style={{ width: `${percentage}%` }} />
-                  </div>
-                </div>
-
-                <button
-                  className="skill-open-button"
-                  onClick={() => setSelectedPath(path)}
-                >
-                  {percentage === 100 ? 'Review lessons' : 'View learning path'}
-                  <span>→</span>
-                </button>
-              </article>
-            )
-          })}
-        </div>
-
-        {filteredPaths.length === 0 && (
-          <div className="skill-empty">
-            <h3>No learning paths found</h3>
-            <p>Try another search term or category.</p>
-          </div>
+      <BrowseLayout filters={filters}>
+        <ResultsBar count={filteredPaths.length} noun={filteredPaths.length === 1 ? 'path available' : 'paths available'} onReset={reset} />
+        {filteredPaths.length > 0 ? (
+          <ul className="cl-listings">
+            {filteredPaths.map((path) => {
+              const percentage = pathPercent(path)
+              const look = LOOK[path.category] || LOOK.Technology
+              return (
+                <ListingCard
+                  key={path.id}
+                  icon={look.icon}
+                  theme={look.theme}
+                  badge={<Badge tone="blue">{path.category}</Badge>}
+                  title={path.title}
+                  subtitle={`${path.level} · ${path.duration} · ${path.lessons.length} lessons`}
+                  description={path.description}
+                  extra={<ProgressBar label="Your progress" value={percentage} tone={percentage === 100 ? 'green' : 'blue'} />}
+                  actions={
+                    <Button size="sm" iconRight="chevron-right" onClick={() => setSelectedPath(path)}>
+                      {percentage === 100 ? 'Review lessons' : 'View learning path'}
+                    </Button>
+                  }
+                />
+              )
+            })}
+          </ul>
+        ) : (
+          <EmptyState icon="book" title="No learning paths found" text="Try another search term or category."
+            action={<Button size="sm" variant="secondary" onClick={reset}>Clear filters</Button>} />
         )}
-      </div>
+      </BrowseLayout>
+
+      <DemoNote>Learning paths are starter content created for the CampusLift demo. Detailed learning materials will be added in a future update.</DemoNote>
 
       {selectedPath && (
-        <div className="skill-modal-backdrop" onClick={() => setSelectedPath(null)}>
-          <section
-            className="skill-modal"
-            ref={modalRef}
-            tabIndex={-1}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="skill-modal-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              className="skill-modal-close"
-              onClick={() => setSelectedPath(null)}
-              aria-label="Close learning path"
-            >
-              ×
-            </button>
-
-            <span className="skill-eyebrow">{selectedPath.category}</span>
-            <h2 id="skill-modal-title">{selectedPath.title}</h2>
+        <Modal open onClose={() => setSelectedPath(null)} title={selectedPath.title} width={560}
+          footer={<Button onClick={() => setSelectedPath(null)}>Done</Button>}>
+          <div className="cl-modal-sections">
             <p>{selectedPath.description}</p>
-
-            <h3>Your lessons</h3>
-
-            <div className="skill-lesson-list">
-              {selectedPath.lessons.map((lesson, index) => {
-                const isCompleted = (progress[selectedPath.id] || [])
-                  .includes(index)
-
-                return (
-                  <label className="skill-lesson" key={index}>
-                    <input
-                      type="checkbox"
-                      checked={isCompleted}
-                      onChange={() => toggleLesson(selectedPath.id, index)}
-                    />
-                    <span>{lesson}</span>
-                    <small>{isCompleted ? 'Completed' : 'Not completed'}</small>
-                  </label>
-                )
-              })}
+            <ProgressBar label="Path progress" value={pathPercent(selectedPath)} />
+            <div>
+              <h3>Your lessons</h3>
+              <div className="skill-lesson-list">
+                {selectedPath.lessons.map((lesson, index) => {
+                  const isCompleted = (progress[selectedPath.id] || []).includes(index)
+                  return (
+                    <label className={`cl-lesson ${isCompleted ? 'is-done' : ''}`.trim()} key={index}>
+                      <input type="checkbox" checked={isCompleted} onChange={() => toggleLesson(selectedPath.id, index)} />
+                      <span>{lesson}</span>
+                      <small>{isCompleted ? 'Completed' : 'Not completed'}</small>
+                    </label>
+                  )
+                })}
+              </div>
             </div>
-
-            <p className="skill-demo-note">
-              Learning path preview: these are starter lesson outlines.
-              Detailed learning materials will be added in a future update.
-            </p>
-          </section>
-        </div>
+          </div>
+        </Modal>
       )}
-
-      <p className="skill-disclaimer">
-        Learning paths are starter content created for the CampusLift demo.
-      </p>
-    </section>
+    </div>
   )
 }

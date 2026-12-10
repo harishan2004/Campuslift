@@ -1,7 +1,8 @@
 
 import { useMemo, useState } from 'react'
-import useModalBehavior from './hooks/useModalBehavior'
-import './OpportunityHub.css'
+import { Badge, Button, DemoNote, EmptyState, IconButton, Modal, SearchInput } from './components/shared'
+import { BrowseLayout, FilterGroup, ListingCard, PageHeader, ResultsBar } from './components/browse/Browse'
+import './pages/Modules/Modules.css'
 
 const opportunities = [
   {
@@ -119,240 +120,163 @@ const categories = [
   'Event',
 ]
 
+const CATEGORY_LOOK = {
+  Internship: { icon: 'briefcase', theme: 'ocean' },
+  Competition: { icon: 'trophy', theme: 'sunset' },
+  Hackathon: { icon: 'code', theme: 'violet' },
+  Project: { icon: 'code', theme: 'sky' },
+  Event: { icon: 'calendar', theme: 'forest' },
+}
+
+const SAVED_KEY = 'campuslift-saved-opportunities'
+
 function OpportunityHub() {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('All')
   const [saved, setSaved] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('campuslift-saved-opportunities') || '[]')
+      return JSON.parse(localStorage.getItem(SAVED_KEY) || '[]')
     } catch {
       return []
     }
   })
   const [selected, setSelected] = useState(null)
-  const modalRef = useModalBehavior(Boolean(selected), () => setSelected(null))
   const [showSavedOnly, setShowSavedOnly] = useState(false)
 
-  const filteredOpportunities = useMemo(() => {
+  const filtered = useMemo(() => {
+    const query = search.trim().toLowerCase()
     return opportunities.filter((item) => {
-      const query = search.toLowerCase()
-
-      const matchesSearch = [
-        item.title,
-        item.organization,
-        item.category,
-        item.location,
-        ...item.skills,
-      ].some((value) => value.toLowerCase().includes(query))
-
-      const matchesCategory =
-        category === 'All' || item.category === category
-
-      const matchesSaved =
-        !showSavedOnly || saved.includes(item.id)
-
-      return matchesSearch && matchesCategory && matchesSaved
+      const matchesSearch = [item.title, item.organization, item.category, item.location, ...item.skills]
+        .some((value) => value.toLowerCase().includes(query))
+      return matchesSearch && (category === 'All' || item.category === category) && (!showSavedOnly || saved.includes(item.id))
     })
   }, [search, category, saved, showSavedOnly])
 
+  const counts = useMemo(
+    () => categories.map((value) => ({ value, count: value === 'All' ? opportunities.length : opportunities.filter((o) => o.category === value).length })),
+    [],
+  )
+
   const toggleSaved = (id) => {
     setSaved((previous) => {
-      const updated = previous.includes(id)
-        ? previous.filter((item) => item !== id)
-        : [...previous, id]
-
-      localStorage.setItem(
-        'campuslift-saved-opportunities',
-        JSON.stringify(updated)
-      )
-
+      const updated = previous.includes(id) ? previous.filter((item) => item !== id) : [...previous, id]
+      localStorage.setItem(SAVED_KEY, JSON.stringify(updated))
       return updated
     })
   }
 
+  const reset = () => {
+    setSearch('')
+    setCategory('All')
+    setShowSavedOnly(false)
+  }
+
+  const filters = (
+    <>
+      <SearchInput label="Search opportunities" placeholder="Search roles or skills" value={search} onChange={setSearch} />
+      <FilterGroup title="Category" name="opp-category" options={counts} value={category} onChange={setCategory} />
+      <label className="cl-filtercheck">
+        <input type="checkbox" checked={showSavedOnly} onChange={(e) => setShowSavedOnly(e.target.checked)} />
+        Saved opportunities only
+      </label>
+    </>
+  )
+
+  const saveButton = (item) => (
+    <IconButton
+      icon="heart"
+      label={saved.includes(item.id) ? 'Remove saved opportunity' : 'Save opportunity'}
+      pressed={saved.includes(item.id)}
+      onClick={() => toggleSaved(item.id)}
+    />
+  )
+
   return (
-    <div className="opportunity-hub">
-      <section className="opportunity-hero">
-        <span className="opportunity-eyebrow">CAMPUSLIFT OPPORTUNITY HUB</span>
-        <h1>Discover opportunities. Shape your future.</h1>
-        <p>
-          Explore internships, competitions, hackathons, projects and events
-          that help you grow beyond the classroom.
-        </p>
-        <div className="opportunity-hero-stats">
-          <div>
-            <strong>{opportunities.length}</strong>
-            <span>Sample listings</span>
-          </div>
-          <div>
-            <strong>{saved.length}</strong>
-            <span>Saved by you</span>
-          </div>
-        </div>
-      </section>
+    <div className="cl-mod">
+      <PageHeader
+        eyebrow="Opportunity Hub"
+        title="Discover opportunities. Shape your future."
+        subtitle="Internships, competitions, hackathons, projects and events that help you grow beyond the classroom."
+        stats={[
+          { value: opportunities.length, label: 'Sample listings' },
+          { value: saved.length, label: 'Saved by you' },
+        ]}
+      />
+      <DemoNote>These are sample listings created to test CampusLift. They are not verified live opportunities and are not open for applications.</DemoNote>
 
-      <section className="opportunity-controls">
-        <input
-          className="opportunity-search"
-          type="search"
-          placeholder="Search opportunities, skills or organizations..."
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-        />
-
-        <button
-          className={`opportunity-saved-filter ${showSavedOnly ? 'active' : ''}`}
-          onClick={() => setShowSavedOnly((value) => !value)}
-        >
-          {showSavedOnly ? 'Show all' : '♡ Saved opportunities'}
-        </button>
-      </section>
-
-      <section className="opportunity-categories">
-        {categories.map((item) => (
-          <button
-            key={item}
-            className={category === item ? 'active' : ''}
-            onClick={() => setCategory(item)}
-          >
-            {item}
-          </button>
-        ))}
-      </section>
-
-      <section className="opportunity-results-heading">
-        <div>
-          <h2>Explore opportunities</h2>
-          <p>{filteredOpportunities.length} listings found</p>
-        </div>
-      </section>
-
-      {filteredOpportunities.length > 0 ? (
-        <section className="opportunity-grid">
-          {filteredOpportunities.map((item) => (
-            <article className="opportunity-card" key={item.id}>
-              <div className="opportunity-card-top">
-                <span className="opportunity-category-label">
-                  {item.category}
-                </span>
-                <button
-                  className={`opportunity-bookmark ${saved.includes(item.id) ? 'saved' : ''}`}
-                  onClick={() => toggleSaved(item.id)}
-                  aria-label={saved.includes(item.id) ? 'Remove saved opportunity' : 'Save opportunity'}
-                >
-                  {saved.includes(item.id) ? '♥' : '♡'}
-                </button>
-              </div>
-
-              <h3>{item.title}</h3>
-              <p className="opportunity-organization">{item.organization}</p>
-              <p className="opportunity-description">{item.description}</p>
-
-              <div className="opportunity-meta">
-                <span>📍 {item.location}</span>
-                <span>◷ {item.duration}</span>
-                <span>↗ {item.mode}</span>
-              </div>
-
-              <div className="opportunity-skills">
-                {item.skills.slice(0, 3).map((skill) => (
-                  <span key={skill}>{skill}</span>
-                ))}
-              </div>
-
-              <div className="opportunity-card-footer">
-                <span>{item.deadline}</span>
-                <button onClick={() => setSelected(item)}>
-                  View details →
-                </button>
-              </div>
-            </article>
-          ))}
-        </section>
-      ) : (
-        <div className="opportunity-empty">
-          <h3>No opportunities found</h3>
-          <p>Try another search or category.</p>
-          <button
-            onClick={() => {
-              setSearch('')
-              setCategory('All')
-              setShowSavedOnly(false)
-            }}
-          >
-            Clear filters
-          </button>
-        </div>
-      )}
+      <BrowseLayout filters={filters}>
+        <ResultsBar count={filtered.length} noun={filtered.length === 1 ? 'listing found' : 'listings found'} onReset={reset} />
+        {filtered.length > 0 ? (
+          <ul className="cl-listings">
+            {filtered.map((item) => {
+              const look = CATEGORY_LOOK[item.category] || CATEGORY_LOOK.Project
+              return (
+                <ListingCard
+                  key={item.id}
+                  icon={look.icon}
+                  theme={look.theme}
+                  badge={<Badge tone="blue">{item.category}</Badge>}
+                  title={item.title}
+                  subtitle={item.organization}
+                  description={item.description}
+                  meta={[
+                    { icon: 'pin', text: item.location },
+                    { icon: 'clock', text: item.duration },
+                    { icon: 'compass', text: item.mode },
+                  ]}
+                  tags={item.skills}
+                  save={saveButton(item)}
+                  actions={
+                    <>
+                      <span className="cl-listing__note">{item.deadline}</span>
+                      <Button size="sm" iconRight="chevron-right" onClick={() => setSelected(item)}>View details</Button>
+                    </>
+                  }
+                />
+              )
+            })}
+          </ul>
+        ) : (
+          <EmptyState icon="briefcase" title="No opportunities found" text="Try another search or category."
+            action={<Button size="sm" variant="secondary" onClick={reset}>Clear filters</Button>} />
+        )}
+      </BrowseLayout>
 
       {selected && (
-        <div
-          className="opportunity-modal-backdrop"
-          onClick={() => setSelected(null)}
+        <Modal
+          open
+          onClose={() => setSelected(null)}
+          title={selected.title}
+          width={600}
+          footer={
+            <>
+              <Button variant="ghost" onClick={() => setSelected(null)}>Close</Button>
+              <Button variant={saved.includes(selected.id) ? 'secondary' : 'primary'} icon="heart" aria-pressed={saved.includes(selected.id)} onClick={() => toggleSaved(selected.id)}>
+                {saved.includes(selected.id) ? 'Saved' : 'Save opportunity'}
+              </Button>
+            </>
+          }
         >
-          <section
-            className="opportunity-modal"
-            ref={modalRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label={selected.title}
-            tabIndex={-1}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              className="opportunity-modal-close"
-              onClick={() => setSelected(null)}
-              aria-label="Close details"
-            >
-              ×
-            </button>
-
-            <span className="opportunity-category-label">
-              {selected.category}
-            </span>
-            <h2>{selected.title}</h2>
-            <p className="opportunity-organization">
-              {selected.organization}
-            </p>
-
+          <div className="cl-modal-sections">
+            <p><Badge tone="blue">{selected.category}</Badge> <strong>{selected.organization}</strong></p>
             <p>{selected.description}</p>
-
-            <h3>Opportunity information</h3>
-            <ul>
-              <li>Location: {selected.location}</li>
-              <li>Mode: {selected.mode}</li>
-              <li>Duration: {selected.duration}</li>
-              <li>Status: Sample listing — not verified or open for applications</li>
-            </ul>
-
-            <h3>Skills involved</h3>
-            <div className="opportunity-skills">
-              {selected.skills.map((skill) => (
-                <span key={skill}>{skill}</span>
-              ))}
+            <div>
+              <h3>Opportunity information</h3>
+              <ul>
+                <li>Location: {selected.location}</li>
+                <li>Mode: {selected.mode}</li>
+                <li>Duration: {selected.duration}</li>
+                <li>Status: Sample listing, not verified or open for applications</li>
+              </ul>
             </div>
-
-            <button
-              className="opportunity-modal-save"
-              onClick={() => toggleSaved(selected.id)}
-            >
-              {saved.includes(selected.id) ? '♥ Saved' : '♡ Save opportunity'}
-            </button>
-
-            <p className="opportunity-demo-disclaimer">
-              This is sample demonstration content. The organization and
-              opportunity details have not been verified. No application
-              submission is available yet.
-            </p>
-          </section>
-        </div>
+            <div>
+              <h3>Skills involved</h3>
+              <ul className="cl-listing__tags">{selected.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
+            </div>
+            <DemoNote>This is sample demonstration content. No application submission is available yet.</DemoNote>
+          </div>
+        </Modal>
       )}
-
-      <p className="opportunity-disclaimer">
-        Demo version: These are sample listings created to test CampusLift.
-        They are not verified live opportunities and are not open for
-        applications.
-      </p>
     </div>
   )
 }

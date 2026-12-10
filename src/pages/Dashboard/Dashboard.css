@@ -1,0 +1,14 @@
+.cl-hubgrid { display: grid; gap: var(--cl-space-3); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin: 0; padding: 0; list-style: none; }
+.cl-hubcard { display: grid; gap: var(--cl-space-3); height: 100%; padding: var(--cl-space-4); border: 1px solid var(--cl-border); border-radius: var(--cl-radius-lg); background: var(--cl-surface); box-shadow: var(--cl-shadow-sm); color: var(--cl-text); transition: transform var(--cl-fast) var(--cl-ease), box-shadow var(--cl-fast) var(--cl-ease); }
+.cl-hubcard:hover { transform: translateY(-2px); box-shadow: var(--cl-shadow-md); }
+.cl-hubcard:focus-visible { outline: none; box-shadow: var(--cl-ring); }
+.cl-hubcard__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--cl-radius-md); color: #fff; }
+.cl-hubcard__body { display: grid; gap: 4px; }
+.cl-hubcard__body small { color: var(--cl-text-muted); font-size: var(--cl-text-sm); line-height: 1.45; }
+.cl-hubcard__go { display: inline-flex; align-items: center; gap: 4px; align-self: end; color: var(--cl-blue); font-weight: 600; font-size: var(--cl-text-sm); }
+.cl-quickgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--cl-space-2); margin-top: var(--cl-space-3); }
+.cl-cal__week, .cl-cal__days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+.cl-cal__week { margin-bottom: 4px; font-size: var(--cl-text-xs); font-weight: 700; color: var(--cl-text-muted); }
+.cl-cal__days span { display: grid; place-items: center; height: 36px; border-radius: 50%; font-size: var(--cl-text-sm); }
+.cl-cal__days .is-today { background: var(--cl-blue); color: #fff; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .cl-hubcard { transition: none; } .cl-hubcard:hover { transform: none; } }

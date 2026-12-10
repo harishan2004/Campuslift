@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
-import useModalBehavior from './hooks/useModalBehavior'
-import './MentorConnect.css'
+import { Avatar, Badge, Button, DemoBadge, DemoNote, EmptyState, Icon, Modal, SearchInput } from './components/shared'
+import { BrowseLayout, FilterGroup, PageHeader, ResultsBar } from './components/browse/Browse'
+import './pages/Modules/Modules.css'
 
 const mentors = [
   {
@@ -105,14 +106,15 @@ const expertiseOptions = [
   'Research & Academics'
 ]
 
+const REQUESTS_KEY = 'campuslift-mentor-requests'
+
 function MentorConnect() {
   const [search, setSearch] = useState('')
   const [expertise, setExpertise] = useState('All')
   const [selected, setSelected] = useState(null)
-  const modalRef = useModalBehavior(Boolean(selected), () => setSelected(null))
   const [requests, setRequests] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('campuslift-mentor-requests') || '[]')
+      return JSON.parse(localStorage.getItem(REQUESTS_KEY) || '[]')
     } catch {
       return []
     }
@@ -120,195 +122,108 @@ function MentorConnect() {
 
   const filteredMentors = useMemo(() => {
     const query = search.toLowerCase().trim()
-
     return mentors.filter((mentor) => {
-      const searchable = [
-        mentor.name,
-        mentor.role,
-        mentor.expertise,
-        mentor.company,
-        ...mentor.skills
-      ].join(' ').toLowerCase()
-
-      return searchable.includes(query) &&
-        (expertise === 'All' || mentor.expertise === expertise)
+      const searchable = [mentor.name, mentor.role, mentor.expertise, mentor.company, ...mentor.skills].join(' ').toLowerCase()
+      return searchable.includes(query) && (expertise === 'All' || mentor.expertise === expertise)
     })
   }, [search, expertise])
 
   const sendRequest = (mentor) => {
     if (requests.includes(mentor.id)) return
-
     const updated = [...requests, mentor.id]
     setRequests(updated)
-    localStorage.setItem('campuslift-mentor-requests', JSON.stringify(updated))
+    localStorage.setItem(REQUESTS_KEY, JSON.stringify(updated))
   }
 
+  const reset = () => {
+    setSearch('')
+    setExpertise('All')
+  }
+
+  const filters = (
+    <>
+      <SearchInput label="Search mentors" placeholder="Search mentors, skills, roles" value={search} onChange={setSearch} />
+      <FilterGroup title="Area of expertise" name="mentor-expertise" options={expertiseOptions} value={expertise} onChange={setExpertise} />
+    </>
+  )
+
   return (
-    <div className="mentor-page">
-      <section className="mentor-hero">
-        <span className="mentor-eyebrow">CAMPUSLIFT MENTORCONNECT</span>
-        <h1>Learn from people who have been there.</h1>
-        <p>
-          Explore mentor profiles, discover professional expertise and find
-          guidance for your academic and career journey.
-        </p>
-        <div className="mentor-stats">
-          <div>
-            <strong>{mentors.length}</strong>
-            <span>Sample mentor profiles</span>
-          </div>
-          <div>
-            <strong>{requests.length}</strong>
-            <span>Demo requests made</span>
-          </div>
-        </div>
-      </section>
+    <div className="cl-mod">
+      <PageHeader
+        eyebrow="MentorConnect"
+        title="Learn from people who have been there."
+        subtitle="Explore mentor profiles, discover professional expertise and find guidance for your academic and career journey."
+        stats={[
+          { value: mentors.length, label: 'Sample mentors' },
+          { value: requests.length, label: 'Demo requests' },
+        ]}
+      />
+      <DemoNote>All mentor profiles are fictional sample content, not verified real people. Connection requests are stored only in this browser and are not sent to anyone.</DemoNote>
 
-      <section className="mentor-search-panel">
-        <input
-          type="search"
-          placeholder="Search mentors, skills or job roles..."
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-        />
-        <select
-          value={expertise}
-          onChange={(event) => setExpertise(event.target.value)}
-        >
-          {expertiseOptions.map((item) => (
-            <option key={item} value={item}>
-              {item === 'All' ? 'All areas of expertise' : item}
-            </option>
-          ))}
-        </select>
-      </section>
-
-      <section className="mentor-heading">
-        <div>
-          <h2>Explore mentors</h2>
-          <p>{filteredMentors.length} sample profiles found</p>
-        </div>
-        <button onClick={() => { setSearch(''); setExpertise('All') }}>
-          Reset filters
-        </button>
-      </section>
-
-      {filteredMentors.length > 0 ? (
-        <section className="mentor-grid">
-          {filteredMentors.map((mentor) => (
-            <article className="mentor-card" key={mentor.id}>
-              <div className="mentor-card-top">
-                <div className="mentor-avatar">
-                  {mentor.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}
+      <BrowseLayout filters={filters}>
+        <ResultsBar count={filteredMentors.length} noun={filteredMentors.length === 1 ? 'sample profile found' : 'sample profiles found'} onReset={reset} />
+        {filteredMentors.length > 0 ? (
+          <ul className="cl-listings">
+            {filteredMentors.map((mentor) => (
+              <li key={mentor.id} className="cl-listing">
+                <Avatar name={mentor.name} size={56} />
+                <div className="cl-listing__body">
+                  <div className="cl-listing__head">
+                    <div>
+                      <h3 className="cl-listing__title">{mentor.name}</h3>
+                      <p className="cl-listing__sub">{mentor.role}</p>
+                    </div>
+                    <DemoBadge>Sample profile</DemoBadge>
+                  </div>
+                  <div><Badge tone="blue">{mentor.expertise}</Badge></div>
+                  <p className="cl-listing__desc">{mentor.bio}</p>
+                  <ul className="cl-listing__meta">
+                    <li><Icon name="briefcase" size={15} />{mentor.experience} experience</li>
+                    <li><Icon name="sparkle" size={15} />{mentor.availability}</li>
+                  </ul>
+                  <ul className="cl-listing__tags">{mentor.skills.slice(0, 3).map((skill) => <li key={skill}>{skill}</li>)}</ul>
+                  <div className="cl-listing__actions">
+                    <Button size="sm" variant="secondary" onClick={() => setSelected(mentor)}>View profile</Button>
+                    <Button size="sm" disabled={requests.includes(mentor.id)} onClick={() => sendRequest(mentor)}>
+                      {requests.includes(mentor.id) ? 'Requested' : 'Connect'}
+                    </Button>
+                  </div>
                 </div>
-                <span className="mentor-demo-tag">Sample profile</span>
-              </div>
-
-              <h3>{mentor.name}</h3>
-              <p className="mentor-role">{mentor.role}</p>
-
-              <div className="mentor-expertise">{mentor.expertise}</div>
-
-              <p className="mentor-bio">{mentor.bio}</p>
-
-              <div className="mentor-experience">
-                <span>💼 {mentor.experience} experience</span>
-                <span>🎯 {mentor.availability}</span>
-              </div>
-
-              <div className="mentor-skills">
-                {mentor.skills.slice(0, 3).map((skill) => (
-                  <span key={skill}>{skill}</span>
-                ))}
-              </div>
-
-              <div className="mentor-card-actions">
-                <button
-                  className="mentor-view-button"
-                  onClick={() => setSelected(mentor)}
-                >
-                  View profile
-                </button>
-                <button
-                  className="mentor-connect-button"
-                  disabled={requests.includes(mentor.id)}
-                  onClick={() => sendRequest(mentor)}
-                >
-                  {requests.includes(mentor.id) ? 'Requested' : 'Connect'}
-                </button>
-              </div>
-            </article>
-          ))}
-        </section>
-      ) : (
-        <section className="mentor-empty">
-          <h3>No mentors found</h3>
-          <p>Try another name, skill or area of expertise.</p>
-          <button onClick={() => { setSearch(''); setExpertise('All') }}>
-            Clear filters
-          </button>
-        </section>
-      )}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <EmptyState icon="users" title="No mentors found" text="Try another name, skill or area of expertise."
+            action={<Button size="sm" variant="secondary" onClick={reset}>Clear filters</Button>} />
+        )}
+      </BrowseLayout>
 
       {selected && (
-        <div className="mentor-modal-backdrop" onClick={() => setSelected(null)}>
-          <section className="mentor-modal" ref={modalRef} role="dialog" aria-modal="true" aria-label={`${selected.name} profile`} tabIndex={-1} onClick={(event) => event.stopPropagation()}>
-            <button
-              className="mentor-close"
-              onClick={() => setSelected(null)}
-              aria-label="Close profile"
-            >
-              ×
-            </button>
-
-            <div className="mentor-modal-avatar">
-              {selected.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}
-            </div>
-
-            <span className="mentor-demo-tag">Sample mentor profile</span>
-            <h2>{selected.name}</h2>
-            <p className="mentor-role">{selected.role}</p>
+        <Modal
+          open
+          onClose={() => setSelected(null)}
+          title={`${selected.name}`}
+          width={600}
+          footer={
+            <>
+              <Button variant="ghost" onClick={() => setSelected(null)}>Close</Button>
+              <Button disabled={requests.includes(selected.id)} onClick={() => sendRequest(selected)}>
+                {requests.includes(selected.id) ? 'Demo request recorded' : 'Send demo connection request'}
+              </Button>
+            </>
+          }
+        >
+          <div className="cl-modal-sections">
+            <p><DemoBadge>Sample mentor profile</DemoBadge> <strong>{selected.role}</strong></p>
             <p>{selected.bio}</p>
-
-            <h3>Area of expertise</h3>
-            <p>{selected.expertise}</p>
-
-            <h3>Experience</h3>
-            <p>{selected.experience}</p>
-
-            <h3>Skills</h3>
-            <div className="mentor-skills mentor-modal-skills">
-              {selected.skills.map((skill) => (
-                <span key={skill}>{skill}</span>
-              ))}
-            </div>
-
-            <h3>Suggested mentoring topics</h3>
-            <p>{selected.availability}</p>
-
-            <button
-              className="mentor-modal-connect"
-              disabled={requests.includes(selected.id)}
-              onClick={() => sendRequest(selected)}
-            >
-              {requests.includes(selected.id)
-                ? 'Demo request recorded'
-                : 'Send demo connection request'}
-            </button>
-
-            <p className="mentor-modal-note">
-              This is a demonstration profile. No real mentor is contacted
-              and no message is sent.
-            </p>
-          </section>
-        </div>
+            <div><h3>Area of expertise</h3><p>{selected.expertise}</p></div>
+            <div><h3>Experience</h3><p>{selected.experience}</p></div>
+            <div><h3>Skills</h3><ul className="cl-listing__tags">{selected.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></div>
+            <div><h3>Suggested mentoring topics</h3><p>{selected.availability}</p></div>
+            <DemoNote>This is a demonstration profile. No real mentor is contacted and no message is sent.</DemoNote>
+          </div>
+        </Modal>
       )}
-
-      <p className="mentor-disclaimer">
-        All mentor profiles are fictional sample content created to demonstrate
-        CampusLift. They are not verified real people. Connection requests are
-        stored only in this browser and are not sent to anyone.
-      </p>
     </div>
   )
 }
