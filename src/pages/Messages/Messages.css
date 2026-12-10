@@ -1,0 +1,42 @@
+.cl-chat { display: grid; grid-template-columns: 340px minmax(0, 1fr); height: clamp(480px, calc(100vh - 230px), 760px); overflow: hidden; border: 1px solid var(--cl-border); border-radius: var(--cl-radius-lg); background: var(--cl-surface); box-shadow: var(--cl-shadow-sm); }
+.cl-chat__list { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--cl-border); }
+.cl-chat__search { padding: var(--cl-space-3); border-bottom: 1px solid var(--cl-border); }
+.cl-chat__list ul { flex: 1; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.cl-chat__row { display: flex; align-items: center; gap: var(--cl-space-3); width: 100%; padding: var(--cl-space-3) var(--cl-space-4); border: 0; border-left: 3px solid transparent; background: transparent; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.cl-chat__row:hover { background: var(--cl-surface-soft); }
+.cl-chat__row:focus-visible { outline: none; box-shadow: inset var(--cl-ring); }
+.cl-chat__row.is-active { background: var(--cl-blue-50); border-left-color: var(--cl-blue); }
+.cl-chat__rowtext { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.cl-chat__rowtext small { overflow: hidden; color: var(--cl-text-muted); font-size: var(--cl-text-sm); text-overflow: ellipsis; white-space: nowrap; }
+.cl-chat__rowmeta { display: grid; justify-items: end; gap: 4px; font-size: var(--cl-text-xs); color: var(--cl-text-muted); }
+.cl-chat__unread { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--cl-radius-pill); background: var(--cl-blue); color: #fff; font-weight: 700; }
+.cl-chat__none { padding: var(--cl-space-4); }
+.cl-chat__start { padding: var(--cl-space-3) var(--cl-space-4); border-top: 1px solid var(--cl-border); }
+.cl-chat__chips { display: flex; flex-wrap: wrap; gap: var(--cl-space-2); margin-top: var(--cl-space-2); }
+
+.cl-chat__thread { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.cl-chat__head { display: flex; align-items: center; gap: var(--cl-space-3); padding: var(--cl-space-3) var(--cl-space-4); border-bottom: 1px solid var(--cl-border); }
+.cl-chat__head > div { display: grid; min-width: 0; }
+.cl-chat__head small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-chat__name { font-weight: 700; color: var(--cl-text); }
+.cl-chat__name:hover { color: var(--cl-blue); }
+.cl-chat__back { display: none; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--cl-text); cursor: pointer; }
+.cl-chat__back:hover { background: var(--cl-surface-soft); }
+.cl-chat__messages { display: flex; flex: 1; flex-direction: column; gap: var(--cl-space-2); margin: 0; padding: var(--cl-space-4); overflow-y: auto; list-style: none; background: var(--cl-bg); }
+.cl-bubble { max-width: min(75%, 520px); padding: 10px 14px; border-radius: 18px 18px 18px 4px; background: var(--cl-surface); border: 1px solid var(--cl-border); align-self: flex-start; }
+.cl-bubble p { margin: 0; line-height: 1.45; overflow-wrap: anywhere; }
+.cl-bubble time { display: block; margin-top: 4px; font-size: var(--cl-text-xs); color: var(--cl-text-muted); }
+.cl-bubble.is-me { align-self: flex-end; border-radius: 18px 18px 4px 18px; border-color: var(--cl-blue); background: var(--cl-blue); color: #fff; }
+.cl-bubble.is-me time { color: rgba(255, 255, 255, 0.8); }
+.cl-chat__form { display: flex; gap: var(--cl-space-2); padding: var(--cl-space-3); border-top: 1px solid var(--cl-border); }
+.cl-chat__form .cl-input { flex: 1; min-width: 0; }
+
+@media (max-width: 860px) {
+  .cl-chat { display: block; height: calc(100vh - 290px); min-height: 440px; }
+  .cl-chat__list, .cl-chat__thread { height: 100%; }
+  .cl-chat__list { border-right: 0; }
+  .cl-chat.has-selection .cl-chat__list { display: none; }
+  .cl-chat:not(.has-selection) .cl-chat__thread { display: none; }
+  .cl-chat__back { display: grid; }
+  .cl-chat:not(.has-selection) .cl-chat__row.is-active { background: transparent; border-left-color: transparent; }
+}

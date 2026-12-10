@@ -213,6 +213,48 @@ export const NOTIFICATIONS = [
   { id: 'n6', type: 'campus', actorId: null, text: 'Resume Clinic starts in 2 days at the Student Centre.', minutesAgo: 600, to: '/discover' },
 ]
 
+// ---- Messages (fictional conversations with connected students) ----
+export const CONVERSATIONS_START = {
+  s2: {
+    unread: 1,
+    messages: [
+      { id: 'm1', from: 'me', text: 'Hey Priya, are you free to look at my StudyBuddy wireframes?', minutesAgo: 1500 },
+      { id: 'm2', from: 'them', text: 'Of course! Send them over after lunch.', minutesAgo: 1490 },
+      { id: 'm3', from: 'them', text: 'Also, are you joining the Code Crew build sprint on Saturday?', minutesAgo: 42 },
+    ],
+  },
+  s6: {
+    unread: 1,
+    messages: [
+      { id: 'm1', from: 'them', text: 'Your hackathon recap post was so clear. Mind if I share it in the writing circle?', minutesAgo: 190 },
+    ],
+  },
+  s1: {
+    unread: 0,
+    messages: [
+      { id: 'm1', from: 'them', text: 'Reminder: mock interview slots open tomorrow at 5 pm.', minutesAgo: 2900 },
+      { id: 'm2', from: 'me', text: 'Booked! Thanks Aarav.', minutesAgo: 2880 },
+    ],
+  },
+  s10: {
+    unread: 0,
+    messages: [
+      { id: 'm1', from: 'me', text: 'Great match yesterday, Zara!', minutesAgo: 4300 },
+      { id: 'm2', from: 'them', text: 'Thanks! Same time next week?', minutesAgo: 4290 },
+    ],
+  },
+}
+
+// ---- Campus Rides (fictional listings) ----
+export const RIDES = [
+  { id: 'r1', driverId: 's6', from: 'Northbridge Campus Gate', to: 'Harbor City Station', inDays: 0, time: '17:30', seats: 3, cost: 60, notes: ['Music', 'Small luggage'] },
+  { id: 'r2', driverId: 's1', from: 'Harbor City Station', to: 'Northbridge Campus Gate', inDays: 1, time: '08:15', seats: 2, cost: 60, notes: ['Quiet ride'] },
+  { id: 'r3', driverId: 's10', from: 'Northbridge Hostel Block C', to: 'Lakeside Tech Park', inDays: 1, time: '09:00', seats: 1, cost: 90, notes: ['Women only', 'AC'] },
+  { id: 'r4', driverId: 's2', from: 'Lakeside Tech Park', to: 'Northbridge Hostel Block C', inDays: 1, time: '18:45', seats: 3, cost: 90, notes: ['Music'] },
+  { id: 'r5', driverId: 's11', from: 'Northbridge Campus Gate', to: 'City Airport', inDays: 3, time: '05:00', seats: 2, cost: 250, notes: ['Large luggage', 'Early start'] },
+  { id: 'r6', driverId: 's9', from: 'Westfield College', to: 'Northbridge Campus Gate', inDays: 2, time: '07:40', seats: 4, cost: 45, notes: ['Weekly commute'] },
+]
+
 // ---- Small helpers shared by several screens ----
 
 const studentIndex = Object.fromEntries(STUDENTS.map((student) => [student.id, student]))
@@ -240,4 +282,12 @@ export function formatEventDate(inDays) {
     month: date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
     long: date.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }),
   }
+}
+
+export function formatRideDay(inDays) {
+  if (inDays === 0) return 'Today'
+  if (inDays === 1) return 'Tomorrow'
+  const date = new Date()
+  date.setDate(date.getDate() + inDays)
+  return date.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' })
 }

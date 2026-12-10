@@ -14,8 +14,7 @@ const TYPE_ICON = {
 
 // Bell button with a dropdown of demonstration notifications.
 export default function NotificationsMenu() {
-  const { notificationsRead, markNotificationsRead } = useDemo()
-  const unread = notificationsRead ? 0 : NOTIFICATIONS.length
+  const { markNotificationsRead, markNotificationRead, isNotificationRead, unreadNotifications: unread } = useDemo()
 
   return (
     <Dropdown
@@ -46,8 +45,8 @@ export default function NotificationsMenu() {
                 <li key={item.id}>
                   <Link
                     to={item.to}
-                    className={`cl-notify-item ${notificationsRead ? '' : 'is-unread'}`.trim()}
-                    onClick={() => close(false)}
+                    className={`cl-notify-item ${isNotificationRead(item.id) ? '' : 'is-unread'}`.trim()}
+                    onClick={() => { markNotificationRead(item.id); close(false) }}
                   >
                     {actor ? (
                       <Avatar name={actor.name} size={38} />

@@ -30,6 +30,7 @@ const PATHS = {
   x: 'M18 6 6 18M6 6l12 12',
   check: 'M5 12.5l5 5L19 7.5',
   'chevron-down': 'M6 9l6 6 6-6',
+  'chevron-left': 'M15 6l-6 6 6 6',
   'chevron-right': 'M9 6l6 6-6 6',
   more: 'M5 12h.01M12 12h.01M19 12h.01',
   send: 'M22 2 11 13M22 2l-7 20-4-9-9-4z',

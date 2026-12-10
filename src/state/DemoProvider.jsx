@@ -1,7 +1,7 @@
 import { useMemo, useReducer } from 'react'
 import { DemoContext } from './demoContext'
 import { useToast } from '../components/shared'
-import { INITIAL_CONNECTED, INITIAL_INCOMING, INITIAL_PENDING, PERSONA, POSTS, PROFILE_START } from '../data/demoData'
+import { CONVERSATIONS_START, INITIAL_CONNECTED, INITIAL_INCOMING, INITIAL_PENDING, NOTIFICATIONS, PERSONA, POSTS, PROFILE_START } from '../data/demoData'
 
 // Frontend-only state for the demonstration screens.
 // Nothing is saved: a page refresh resets everything.
@@ -21,6 +21,11 @@ const initialState = {
   joined: { c1: true },
   savedOpps: {},
   notificationsRead: false,
+  readNotifications: {},
+  chats: CONVERSATIONS_START,
+  rideRequests: {},
+  userRides: [],
+  nextRideNumber: 1,
   nextPostNumber: 1,
 }
 
@@ -75,6 +80,29 @@ function reducer(state, action) {
       return { ...state, savedOpps: toggle(state.savedOpps, action.id) }
     case 'markNotificationsRead':
       return { ...state, notificationsRead: true }
+    case 'markNotificationRead':
+      return { ...state, readNotifications: { ...state.readNotifications, [action.id]: true } }
+    case 'startChat':
+      if (state.chats[action.id]) return state
+      return { ...state, chats: { ...state.chats, [action.id]: { unread: 0, messages: [] } } }
+    case 'readChat': {
+      const chat = state.chats[action.id]
+      if (!chat || chat.unread === 0) return state
+      return { ...state, chats: { ...state.chats, [action.id]: { ...chat, unread: 0 } } }
+    }
+    case 'sendMessage': {
+      const chat = state.chats[action.id] || { unread: 0, messages: [] }
+      const message = { id: `u${chat.messages.length + 1}`, from: 'me', text: action.text, minutesAgo: 0 }
+      return { ...state, chats: { ...state.chats, [action.id]: { ...chat, unread: 0, messages: [...chat.messages, message] } } }
+    }
+    case 'toggleRide':
+      return { ...state, rideRequests: toggle(state.rideRequests, action.id) }
+    case 'addRide':
+      return {
+        ...state,
+        userRides: [{ ...action.ride, id: `ur${state.nextRideNumber}`, driverId: 'me', mine: true }, ...state.userRides],
+        nextRideNumber: state.nextRideNumber + 1,
+      }
     default:
       return state
   }
@@ -106,6 +134,17 @@ export default function DemoProvider({ children }) {
       toggleJoin: (id) => dispatch({ type: 'toggleJoin', id }),
       toggleOpportunity: (id) => dispatch({ type: 'toggleOpportunity', id }),
       markNotificationsRead: () => dispatch({ type: 'markNotificationsRead' }),
+      markNotificationRead: (id) => dispatch({ type: 'markNotificationRead', id }),
+      isNotificationRead: (id) => state.notificationsRead || Boolean(state.readNotifications[id]),
+      unreadNotifications: state.notificationsRead
+        ? 0
+        : NOTIFICATIONS.filter((item) => !state.readNotifications[item.id]).length,
+      unreadMessages: Object.values(state.chats).reduce((sum, chat) => sum + chat.unread, 0),
+      startChat: (id) => dispatch({ type: 'startChat', id }),
+      readChat: (id) => dispatch({ type: 'readChat', id }),
+      sendMessage: (id, text) => dispatch({ type: 'sendMessage', id, text }),
+      toggleRide: (id) => dispatch({ type: 'toggleRide', id }),
+      addRide: (ride) => dispatch({ type: 'addRide', ride }),
     }
   }, [state, showToast])
 

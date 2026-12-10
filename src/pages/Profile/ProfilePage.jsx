@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Avatar, Badge, Button, Card, CardHeader, DemoBadge, EmptyState, Field, Icon, Modal, ProgressBar, Tag, VerifiedMark } from '../../components/shared'
 import PostCard from '../../components/feed/PostCard'
 import ConnectButton from '../../components/profile/ConnectButton'
@@ -235,7 +235,8 @@ function OwnProfile({ user }) {
 }
 
 function StudentProfile({ student }) {
-  const { notify, connections } = useDemo()
+  const { notify, connections, startChat } = useDemo()
+  const navigate = useNavigate()
   const posts = POSTS.filter((post) => post.authorId === student.id)
   const projects = posts.filter((post) => post.project).map((post) => ({ id: post.id, ...post.project }))
   const others = STUDENTS.filter((s) => s.id !== student.id && s.university === student.university).slice(0, 3)
@@ -250,7 +251,11 @@ function StudentProfile({ student }) {
         actions={
           <>
             <ConnectButton id={student.id} name={student.name} />
-            <Button variant="secondary" icon="message" onClick={() => notify(connections[student.id] === 'connected' ? 'Messaging arrives in Phase 6 (demo)' : 'Connect first to send a message (demo)')}>Message</Button>
+            <Button variant="secondary" icon="message" onClick={() => {
+              if (connections[student.id] !== 'connected') return notify('Connect first to send a message (demo)')
+              startChat(student.id)
+              navigate(`/messages?c=${student.id}`)
+            }}>Message</Button>
           </>
         }
       />

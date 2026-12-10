@@ -24,7 +24,9 @@ const ProfilePage = lazy(() => import('./pages/Profile/ProfilePage'))
 const NetworkPage = lazy(() => import('./pages/Network/NetworkPage'))
 const CirclesPage = lazy(() => import('./pages/Circles/CirclesPage'))
 const DiscoverPage = lazy(() => import('./pages/Discover/DiscoverPage'))
-const ComingSoon = lazy(() => import('./pages/ComingSoon/ComingSoon'))
+const RidesPage = lazy(() => import('./pages/Rides/RidesPage'))
+const MessagesPage = lazy(() => import('./pages/Messages/MessagesPage'))
+const NotificationsPage = lazy(() => import('./pages/Notifications/NotificationsPage'))
 // Internal design-system preview (not linked from the navigation)
 const DesignSystem = lazy(() => import('./pages/DesignSystem/DesignSystem'))
 
@@ -553,12 +555,6 @@ function Register() {
 
 // MAIN APP LAYOUT
 
-const COMING_SOON = [
-  { path: '/rides', title: 'Campus Rides', phase: 6, icon: 'car', description: 'Find and offer shared campus rides (frontend demo) in Phase 6.' },
-  { path: '/messages', title: 'Messages', phase: 6, icon: 'message', description: 'Conversations and chat arrive in Phase 6.' },
-  { path: '/notifications', title: 'Notifications', phase: 6, icon: 'bell', description: 'The full notifications screen arrives in Phase 6.' },
-]
-
 function AppLayout() {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -608,13 +604,9 @@ function AppLayout() {
             <Route path="/circles" element={<CirclesPage />} />
             <Route path="/discover" element={<DiscoverPage />} />
 
-            {COMING_SOON.map((page) => (
-              <Route
-                key={page.path}
-                path={page.path}
-                element={<ComingSoon {...page} />}
-              />
-            ))}
+            <Route path="/rides" element={<RidesPage />} />
+            <Route path="/messages" element={<MessagesPage />} />
+            <Route path="/notifications" element={<NotificationsPage />} />
 
             {modules.map((module) => (
               <Route

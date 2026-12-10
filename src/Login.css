@@ -1,12 +1,11 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --campus-navy: #102744;
-  --campus-teal: #079e9c;
-  --campus-teal-dark: #078b8b;
-  --campus-text: #10213d;
-  --campus-muted: #596b8e;
+  --campus-navy: #101b35;
+  --campus-teal: #4169e1;
+  --campus-teal-dark: #2f55c9;
+  --campus-text: #101b35;
+  --campus-muted: #697386;
   --campus-border: #cbd5e8;
 }
 
@@ -39,7 +38,7 @@
   height: 190px;
   top: -95px;
   left: -100px;
-  background: #159f9f;
+  background: #4169e1;
   border-radius: 0 0 65% 0;
   transform: rotate(-10deg);
 }
@@ -49,7 +48,7 @@
   height: 170px;
   right: -95px;
   bottom: -100px;
-  background: #159f9f;
+  background: #4169e1;
   border-radius: 70% 0 0 0;
   transform: rotate(-8deg);
 }
@@ -86,7 +85,7 @@
   align-items: center;
   text-align: center;
   background:
-    radial-gradient(circle at 50% 40%, #d9f8f7 0%, #f2fbff 48%, #f8fcff 100%);
+    radial-gradient(circle at 50% 40%, #dde6fa 0%, #f2fbff 48%, #f8fcff 100%);
   position: relative;
 }
 
@@ -104,19 +103,14 @@
 }
 
 .campus-logo-mark {
-  width: 76px;
-  height: 68px;
+  width: 52px;
+  height: 52px;
   flex: 0 0 auto;
 }
 
 .campus-logo-mark svg {
   width: 100%;
   height: 100%;
-  fill: var(--campus-teal);
-}
-
-.campus-logo-mark svg path:nth-child(3) {
-  fill: var(--campus-navy);
 }
 
 .campus-logo-name {
@@ -134,7 +128,7 @@
 
 .campus-logo-tagline {
   margin-top: 6px;
-  color: #405577;
+  color: #697386;
   font-size: 15px;
   font-weight: 500;
 }
@@ -156,7 +150,7 @@
   top: 10%;
   left: 12%;
   border-radius: 48%;
-  background: radial-gradient(circle, #c8f5f1, rgba(211, 248, 248, 0.1) 70%);
+  background: radial-gradient(circle, #dde6fa, rgba(211, 248, 248, 0.1) 70%);
 }
 
 .student-character {
@@ -237,7 +231,7 @@
   flex-direction: column;
   align-items: center;
   gap: 7px;
-  color: #354b70;
+  color: #697386;
   font-size: 12px;
   line-height: 1.35;
   border-right: 1px solid #c9d7e9;
@@ -281,7 +275,7 @@
 
 .login-heading h1 {
   margin: 0;
-  color: #07162f;
+  color: #101b35;
   font-size: clamp(29px, 3.1vw, 43px);
   font-weight: 800;
   letter-spacing: -1.8px;
@@ -331,7 +325,7 @@
 }
 
 .login-input-wrap input::placeholder {
-  color: #71809e;
+  color: #697386;
   opacity: 1;
 }
 
@@ -361,7 +355,7 @@
   place-items: center;
   border: 0;
   background: transparent;
-  color: #405577;
+  color: #697386;
   cursor: pointer;
 }
 
@@ -374,7 +368,7 @@
 }
 
 .session-note {
-  color: #64748b;
+  color: #697386;
   font-size: 12px;
 }
 
@@ -402,7 +396,7 @@
   margin-top: 4px;
   border: 0;
   border-radius: 40px;
-  background: linear-gradient(100deg, #0ba3a0, #07938f);
+  background: linear-gradient(100deg, #4169e1, #2f55c9);
   color: #fff;
   font: inherit;
   font-size: 20px;
@@ -456,7 +450,7 @@
 
 .login-divider p {
   margin: 0;
-  color: #64748b;
+  color: #697386;
   font-size: 16px;
 }
 
@@ -476,7 +470,7 @@
   border: 1.5px solid var(--campus-border);
   border-radius: 13px;
   background: #fff;
-  color: #101b30;
+  color: #101b35;
   font: inherit;
   font-size: 15px;
   font-weight: 500;
@@ -531,7 +525,7 @@
   display: block;
   width: fit-content;
   margin: 18px auto 0;
-  color: #64748b;
+  color: #697386;
   font-size: 13px;
   text-decoration: none;
 }

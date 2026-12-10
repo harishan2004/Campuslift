@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { Dropdown, Icon, IconButton, MenuItem, SearchInput } from '../shared'
+import useDemo from '../../state/useDemo'
 import Logo from './Logo'
 import NotificationsMenu from './NotificationsMenu'
 import ProfileMenu from './ProfileMenu'
@@ -22,6 +23,7 @@ function NavItem({ item, badge }) {
 // compact header (logo, search, messages, notifications, account) with a bottom tab bar.
 export default function TopNav({ user, onLogout }) {
   const navigate = useNavigate()
+  const { unreadMessages } = useDemo()
   const [query, setQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
 
@@ -50,7 +52,7 @@ export default function TopNav({ user, onLogout }) {
           {PRIMARY_NAV.map((item) => (
             <NavItem key={item.to} item={item} />
           ))}
-          <NavItem item={MESSAGES_NAV} badge={2} />
+          <NavItem item={MESSAGES_NAV} badge={unreadMessages} />
         </nav>
 
         <div className="cl-topnav__actions">
@@ -61,9 +63,9 @@ export default function TopNav({ user, onLogout }) {
             aria-expanded={searchOpen}
             onClick={() => setSearchOpen((value) => !value)}
           />
-          <NavLink to="/messages" className="cl-icon-btn cl-only-compact" aria-label="Messages, 2 unread">
+          <NavLink to="/messages" className="cl-icon-btn cl-only-compact" aria-label={unreadMessages ? `Messages, ${unreadMessages} unread` : 'Messages'}>
             <Icon name="message" size={20} />
-            <span className="cl-icon-btn__badge" aria-hidden="true">2</span>
+            {unreadMessages > 0 && <span className="cl-icon-btn__badge" aria-hidden="true">{unreadMessages}</span>}
           </NavLink>
           <NotificationsMenu />
 

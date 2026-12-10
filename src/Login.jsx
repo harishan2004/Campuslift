@@ -44,12 +44,16 @@ function CampusLogo() {
   return (
     <div className="campus-logo">
       <div className="campus-logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 76 68">
-          <path d="M9 35c0-15 12-27 27-27 8 0 15 3 20 9-4-2-8-3-13-3-14 0-25 10-25 23 0 10 6 18 15 22C19 57 9 47 9 35Z" />
-          <path d="M3 42c0-10 5-19 13-25-4 6-6 12-6 19 0 13 9 24 22 27C16 64 3 54 3 42Z" />
-          <path d="m24 8 23-7 24 9-24 10-23-12Z" />
-          <path d="M68 12v12" />
-          <path d="M47 20c-2 8-9 13-18 13-4 0-8-1-11-3 4 9 13 15 24 15 10 0 18-5 23-13-6 3-12 3-18 0" />
+        <svg viewBox="0 0 34 34">
+          <defs>
+            <linearGradient id="login-logo-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#4169e1" />
+              <stop offset="1" stopColor="#63b3ed" />
+            </linearGradient>
+          </defs>
+          <rect width="34" height="34" rx="10" fill="url(#login-logo-grad)" />
+          <path d="M10 21l7-8 7 8" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M10 26h14" fill="none" stroke="#fff" strokeOpacity=".75" strokeWidth="2.6" strokeLinecap="round" />
         </svg>
       </div>
 

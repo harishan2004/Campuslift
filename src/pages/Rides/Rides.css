@@ -1,0 +1,22 @@
+.cl-ridelist { display: grid; gap: var(--cl-space-3); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin: var(--cl-space-4) 0 0; padding: 0; list-style: none; }
+.cl-ride { display: flex; flex-direction: column; gap: var(--cl-space-3); padding: var(--cl-space-4); border: 1px solid var(--cl-border); border-radius: var(--cl-radius-lg); background: var(--cl-surface); transition: box-shadow var(--cl-fast) var(--cl-ease); }
+.cl-ride:hover { box-shadow: var(--cl-shadow-md); }
+.cl-ride__top { display: flex; align-items: center; gap: var(--cl-space-3); }
+.cl-ride__who { display: grid; flex: 1; min-width: 0; }
+.cl-ride__cost { display: grid; justify-items: end; color: var(--cl-green-strong); }
+.cl-ride__cost strong { font-size: var(--cl-text-lg); }
+.cl-ride__cost small { color: var(--cl-text-muted); font-size: var(--cl-text-xs); }
+.cl-ride__route { display: flex; flex-direction: column; gap: 2px; }
+.cl-ride__stop { display: flex; align-items: center; gap: 6px; font-weight: 600; overflow-wrap: anywhere; }
+.cl-ride__stop .cl-icon { flex: none; color: var(--cl-blue); }
+.cl-ride__line { height: 14px; margin-left: 7px; border-left: 2px dashed var(--cl-border-strong); }
+.cl-ride__when { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; color: var(--cl-text-muted); font-size: var(--cl-text-sm); }
+.cl-ride__when span { margin-left: auto; font-weight: 600; color: var(--cl-text); }
+.cl-ride__when .cl-ride__full { color: var(--cl-danger); }
+.cl-ride__action { margin-top: auto; }
+.cl-ride__sec { margin-top: var(--cl-space-4); }
+.cl-ridform { display: grid; gap: var(--cl-space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cl-ridform > :nth-child(1), .cl-ridform > :nth-child(2), .cl-ridform__wide { grid-column: 1 / -1; }
+.cl-checklist.is-plain li { color: var(--cl-text); }
+@media (max-width: 560px) { .cl-ridform { grid-template-columns: minmax(0, 1fr); } .cl-ridelist { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .cl-ride { transition: none; } }
