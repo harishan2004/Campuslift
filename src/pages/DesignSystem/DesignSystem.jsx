@@ -19,6 +19,11 @@ import {
   MenuItem,
   Modal,
   ProgressBar,
+  SectionHeader,
+  Skeleton,
+  CardSkeleton,
+  StatTile,
+  Stepper,
   SearchInput,
   TabPanel,
   Tabs,
@@ -26,6 +31,7 @@ import {
   VerifiedMark,
   useToast,
 } from '../../components/shared'
+import { formatCurrency, formatDate, formatDeadline } from '../../lib/format'
 import './DesignSystem.css'
 
 const COLORS = [
@@ -104,6 +110,40 @@ export default function DesignSystem() {
           </p>
           <p style={{ fontSize: 'var(--cl-text-xs)', color: 'var(--cl-text-muted)' }}>
             Caption 12 / Timestamps and metadata.
+          </p>
+        </div>
+      </Section>
+
+      <Section title="Journey, stats and loading" note="New in 2.0: the Discover to Grow path, metric tiles, section headers and skeletons.">
+        <div style={{ display: 'grid', gap: 'var(--cl-space-6)' }}>
+          <Stepper
+            label="Example journey"
+            current={2}
+            steps={[
+              { label: 'Discover a mission', hint: 'Done' },
+              { label: 'Find teammates', hint: 'Done' },
+              { label: 'Build a project', hint: 'In progress' },
+              { label: 'Showcase progress' },
+              { label: 'Discover opportunities' },
+            ]}
+          />
+          <div className="ds-row">
+            <StatTile icon="target" value="3" label="Missions joined (demo)" />
+            <StatTile icon="users" value="5" label="Teammates found (demo)" tone="green" />
+            <StatTile icon="award" value="2" label="Milestones (demo)" tone="sky" />
+          </div>
+          <SectionHeader title="Recommended missions" subtitle="Sample content" actionLabel="See all" to="/design" />
+          <div className="ds-row">
+            <CardSkeleton />
+            <div style={{ display: 'grid', gap: 8, width: 220 }}>
+              <Skeleton height={36} radius="50%" width={36} />
+              <Skeleton />
+              <Skeleton width="60%" />
+            </div>
+          </div>
+          <p style={{ margin: 0, fontSize: 'var(--cl-text-sm)', color: 'var(--cl-text-muted)' }}>
+            Locale-neutral formatting: {formatCurrency(1500, 'EUR')} · {formatDate('2027-03-14')} ·{' '}
+            {formatDeadline('2027-03-19', { now: new Date('2027-03-14') })}
           </p>
         </div>
       </Section>

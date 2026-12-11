@@ -677,6 +677,42 @@ textarea.cl-input {
   line-height: 1.5;
 }
 
+/* ---------- Skeleton ---------- */
+.cl-skeleton { display: block; max-width: 100%; border-radius: var(--cl-radius-sm); background: linear-gradient(90deg, var(--cl-surface-soft) 25%, var(--cl-border) 50%, var(--cl-surface-soft) 75%); background-size: 200% 100%; animation: cl-shimmer 1.4s linear infinite; }
+.cl-skeleton-card { width: 100%; min-width: 240px; flex: 1 1 240px; }
+.cl-skeleton-stack { display: grid; gap: var(--cl-space-2); margin-top: var(--cl-space-3); }
+@keyframes cl-shimmer { to { background-position: -200% 0; } }
+
+/* ---------- Stat tile ---------- */
+.cl-stat { display: grid; gap: 2px; align-content: start; padding: var(--cl-space-4); border: 1px solid var(--cl-border); border-radius: var(--cl-radius-lg); background: var(--cl-surface); }
+.cl-stat__icon { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-bottom: var(--cl-space-2); border-radius: var(--cl-radius-sm); background: var(--cl-blue-50); color: var(--cl-blue-strong); }
+.cl-stat--green .cl-stat__icon { background: var(--cl-green-50); color: var(--cl-green-strong); }
+.cl-stat--sky .cl-stat__icon { background: var(--cl-sky-50); color: var(--cl-blue-strong); }
+.cl-stat__value { font-size: var(--cl-text-2xl); font-weight: 800; line-height: 1.1; color: var(--cl-text); }
+.cl-stat__label { font-size: var(--cl-text-sm); color: var(--cl-text-muted); }
+
+/* ---------- Section header ---------- */
+.cl-sechead { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--cl-space-3); margin-bottom: var(--cl-space-3); }
+.cl-sechead__title { margin: 0; font-size: var(--cl-text-lg); font-weight: 700; color: var(--cl-text); }
+.cl-sechead__sub { margin: 2px 0 0; font-size: var(--cl-text-sm); color: var(--cl-text-muted); }
+
+/* ---------- Stepper (journey) ---------- */
+.cl-stepper { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.cl-stepper__item { position: relative; display: flex; gap: var(--cl-space-3); padding-bottom: var(--cl-space-5); }
+.cl-stepper__item:last-child { padding-bottom: 0; }
+.cl-stepper__item:not(:last-child)::before { content: ''; position: absolute; left: 13px; top: 28px; bottom: 2px; width: 2px; background: var(--cl-border); }
+.cl-stepper__item.is-done:not(:last-child)::before { background: var(--cl-green); }
+.cl-stepper__dot { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--cl-border-strong); background: var(--cl-surface); color: var(--cl-text-muted); font-size: var(--cl-text-xs); font-weight: 700; }
+.cl-stepper__item.is-done .cl-stepper__dot { border-color: var(--cl-green); background: var(--cl-green); color: #fff; }
+.cl-stepper__item.is-current .cl-stepper__dot { border-color: var(--cl-blue); background: var(--cl-blue); color: #fff; box-shadow: var(--cl-ring); }
+.cl-stepper__text { display: grid; gap: 2px; padding-top: 3px; }
+.cl-stepper__label { font-size: var(--cl-text-sm); font-weight: 600; color: var(--cl-text); }
+.cl-stepper__item.is-todo .cl-stepper__label { color: var(--cl-text-muted); font-weight: 500; }
+.cl-stepper__hint { font-size: var(--cl-text-xs); color: var(--cl-text-muted); }
+@media (min-width: 720px) {
+  .cl-stepper--row { grid-auto-flow: column; grid-auto-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cl-menu,
   .cl-modal,
@@ -687,5 +723,9 @@ textarea.cl-input {
 
   .cl-card--interactive:hover {
     transform: none;
+  }
+
+  .cl-skeleton {
+    animation: none;
   }
 }
