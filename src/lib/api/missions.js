@@ -1,24 +1,7 @@
 // Data layer for Campus Missions. Every call returns { data, error } and never throws,
 // so pages can fall back to clearly labelled demo content when the backend is not ready.
 import { supabase } from '../supabase'
-
-// Give up after a few seconds so an unreachable backend falls back to demo content quickly.
-const TIMEOUT_MS = 4000
-
-const safe = async (fn) => {
-  let timer
-  const timeout = new Promise((resolve) => {
-    timer = setTimeout(() => resolve({ data: null, error: { message: 'The server took too long to respond.' } }), TIMEOUT_MS)
-  })
-  try {
-    const result = await Promise.race([Promise.resolve(fn()), timeout])
-    return { data: result.data ?? null, error: result.error ?? null }
-  } catch (error) {
-    return { data: null, error }
-  } finally {
-    clearTimeout(timer)
-  }
-}
+import { safe } from './safe'
 
 // Convert a database row into the shape the UI uses.
 export function fromRow(row) {

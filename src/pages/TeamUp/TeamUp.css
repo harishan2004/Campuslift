@@ -1,0 +1,8 @@
+@import '../Missions/Missions.css';
+
+.cl-teamup__check { display: flex; gap: var(--cl-space-2); align-items: center; font-size: var(--cl-text-sm); }
+.cl-teamup__tabs { margin: var(--cl-space-4) 0; }
+.cl-teamup__interests { margin: var(--cl-space-1) 0 0; font-size: var(--cl-text-sm); color: var(--cl-text-muted); }
+.cl-teamup__req { display: grid; gap: var(--cl-space-2); }
+.cl-teamup__msg { margin: 0; padding: var(--cl-space-2) var(--cl-space-3); border-left: 3px solid var(--cl-sky); background: var(--cl-surface-soft); font-size: var(--cl-text-sm); border-radius: 0 var(--cl-radius-sm) var(--cl-radius-sm) 0; }
+.cl-teamup__acts { display: flex; flex-wrap: wrap; gap: var(--cl-space-2); }

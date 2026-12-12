@@ -16,7 +16,7 @@ import './CommandCenter.css'
 
 const ACTIONS = [
   { to: '/missions', icon: 'target', title: 'Explore Missions', text: 'Real challenges to build and prove your skills.', tone: 'blue' },
-  { to: '/discover', icon: 'users', title: 'Find Teammates', text: 'Meet students with the skills your project needs.', tone: 'green' },
+  { to: '/teamup', icon: 'users', title: 'Find Teammates', text: 'Meet students with the skills your project needs.', tone: 'green' },
   { to: '/opportunities', icon: 'briefcase', title: 'Discover Opportunities', text: 'Internships, scholarships and programmes.', tone: 'violet' },
   { to: '/journey', icon: 'award', title: 'Track My Progress', text: 'Your journey, projects and achievements.', tone: 'amber' },
 ]

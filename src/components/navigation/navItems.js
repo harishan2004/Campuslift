@@ -3,6 +3,7 @@
 export const PRIMARY_NAV = [
   { to: '/', label: 'Home', icon: 'home', end: true },
   { to: '/missions', label: 'Missions', icon: 'target' },
+  { to: '/teamup', label: 'TeamUp', icon: 'users' },
   { to: '/network', label: 'My Network', icon: 'users' },
   { to: '/circles', label: 'Communities', icon: 'circles' },
   { to: '/discover', label: 'Discover', icon: 'compass' },
