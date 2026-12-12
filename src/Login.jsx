@@ -47,8 +47,8 @@ function CampusLogo() {
         <svg viewBox="0 0 34 34">
           <defs>
             <linearGradient id="login-logo-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#7469b6" />
-              <stop offset="1" stopColor="#ad88c6" />
+              <stop offset="0" stopColor="#0071e3" />
+              <stop offset="1" stopColor="#0071e3" />
             </linearGradient>
           </defs>
           <rect width="34" height="34" rx="10" fill="url(#login-logo-grad)" />

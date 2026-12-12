@@ -35,14 +35,14 @@ import { formatCurrency, formatDate, formatDeadline } from '../../lib/format'
 import './DesignSystem.css'
 
 const COLORS = [
-  ['Midnight Navy', '--cl-navy', '#2b2246'],
-  ['Electric Blue', '--cl-blue', '#7469b6'],
-  ['Sky Blue', '--cl-sky', '#e1afd1'],
-  ['Accent Green', '--cl-green', '#18A779'],
-  ['Soft Background', '--cl-bg', '#fff4f4'],
+  ['Midnight Navy', '--cl-navy', '#1d1d1f'],
+  ['Electric Blue', '--cl-blue', '#0071e3'],
+  ['Sky Blue', '--cl-sky', '#d2d2d7'],
+  ['Accent Green', '--cl-green', '#30a46c'],
+  ['Soft Background', '--cl-bg', '#f5f5f7'],
   ['White', '--cl-surface', '#FFFFFF'],
-  ['Primary Text', '--cl-text', '#2a2140'],
-  ['Secondary Text', '--cl-text-muted', '#6b6280'],
+  ['Primary Text', '--cl-text', '#1d1d1f'],
+  ['Secondary Text', '--cl-text-muted', '#6e6e73'],
 ]
 
 const SAMPLE_NAMES = ['Aarav Sharma', 'Priya Nair', 'Daniel Thomas', 'Meera Krishnan', 'Rohan Patel', 'Sarah Williams']

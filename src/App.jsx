@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState, useEffect } from 'react'
 import './App.css'
+import './styles/apple.css'
 import {
   BrowserRouter,
   Routes,

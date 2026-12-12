@@ -4,8 +4,7 @@ import { Icon, Modal } from '../shared'
 import { GROW_NAV, TAB_NAV, getDisplayName } from './navItems'
 
 const MORE_LINKS = [
-  { to: '/discover', label: 'Discover', icon: 'compass' },
-  { to: '/rides', label: 'Campus Rides', icon: 'car' },
+  { to: '/journey', label: 'My Journey', icon: 'award' },
   { to: '/messages', label: 'Messages', icon: 'message' },
   { to: '/notifications', label: 'Notifications', icon: 'bell' },
   ...GROW_NAV,

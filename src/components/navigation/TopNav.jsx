@@ -70,12 +70,12 @@ export default function TopNav({ user, onLogout }) {
           <NotificationsMenu />
 
           <Dropdown
-            label="Grow tools"
+            label="More"
             className="cl-only-wide"
             trigger={(props) => (
               <button type="button" className="cl-grow-btn" {...props}>
                 <Icon name="sparkle" size={18} />
-                Grow
+                More
                 <Icon name="chevron-down" size={16} />
               </button>
             )}

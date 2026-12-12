@@ -4,11 +4,11 @@ import { getInitials } from './avatarUtils'
 // The colour is chosen from the name, so the same student always looks the same.
 
 const PALETTES = [
-  { bg: '#e4d7f1', fg: '#5b4f9e' }, // blue
-  { bg: '#e6f6f0', fg: '#0f8a63' }, // green
-  { bg: '#fbe9f3', fg: '#5b4f9e' }, // sky
+  { bg: '#e5f0fc', fg: '#0058b0' }, // blue
+  { bg: '#e6f6f0', fg: '#1f7a4d' }, // green
+  { bg: '#eef5fd', fg: '#0058b0' }, // sky
   { bg: '#fff1d6', fg: '#8a5a00' }, // amber
-  { bg: '#f2ecf9', fg: '#5b4f9e' }, // violet
+  { bg: '#f2f7fd', fg: '#0058b0' }, // violet
   { bg: '#fde7ee', fg: '#b03a5b' }, // rose
 ]
 

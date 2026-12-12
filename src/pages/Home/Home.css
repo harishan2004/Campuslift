@@ -421,16 +421,16 @@
   bottom: var(--cl-space-3);
   padding: 4px 10px;
   border-radius: var(--cl-radius-pill);
-  background: rgba(43, 34, 70, 0.45);
+  background: rgba(0, 0, 0, 0.45);
   color: #fff;
   font-size: var(--cl-text-xs);
   font-weight: 600;
 }
 
-.cl-media--ocean { background: linear-gradient(135deg, #2b2246, #7469b6); color: #fff; }
-.cl-media--sky { background: linear-gradient(135deg, #7469b6, #e1afd1); color: #fff; }
+.cl-media--ocean { background: linear-gradient(135deg, #1d1d1f, #0071e3); color: #fff; }
+.cl-media--sky { background: linear-gradient(135deg, #0071e3, #d2d2d7); color: #fff; }
 .cl-media--sunset { background: linear-gradient(135deg, #d9663d, #f2b36b); color: #fff; }
-.cl-media--forest { background: linear-gradient(135deg, #0f8a63, #4cc9a0); color: #fff; }
+.cl-media--forest { background: linear-gradient(135deg, #1f7a4d, #4cc9a0); color: #fff; }
 .cl-media--violet { background: linear-gradient(135deg, #4b3fb3, #8f7ff0); color: #fff; }
 .cl-media--rose { background: linear-gradient(135deg, #a8325a, #e87ea0); color: #fff; }
 

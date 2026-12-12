@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Button, CardSkeleton, DemoNote, EmptyState, Field, Modal, SearchInput, TabPanel, Tabs, useToast } from '../../components/shared'
+import { Badge, Button, CardSkeleton, DemoNote, EmptyState, Field, Modal, SearchInput, TabPanel, Tabs, useToast } from '../../components/shared'
 import { BrowseLayout, FilterGroup, ListingCard, PageHeader, ResultsBar } from '../../components/browse/Browse'
 import { STUDENTS } from '../../data/demoData'
 import { fetchProfiles, sendRequest } from '../../lib/api/teamup'
@@ -92,7 +92,7 @@ export default function TeamUpPage({ user }) {
                 <ListingCard key={p.id} icon="user" theme="ocean" title={p.display_name}
                   subtitle={[p.field_of_study, p.university, p.study_level].filter(Boolean).join(' · ') || 'Student'}
                   description={p.bio}
-                  badge={p.looking_for_team ? <span className="cl-listing__flag">Looking for a team</span> : null}
+                  badge={p.looking_for_team ? <Badge tone="green">Looking for a team</Badge> : null}
                   tags={p.skills}
                   extra={p.interests?.length ? <p className="cl-teamup__interests">Interested in: {p.interests.join(', ')}</p> : null}
                   actions={<Button size="sm" icon="send" onClick={() => setTarget(p)}>Invite to team</Button>} />

@@ -6,29 +6,29 @@
 
 :root {
   /* ---- Brand colours ---- */
-  --cl-navy: #2b2246;
-  --cl-navy-soft: #3d3470;
-  --cl-blue: #7469b6;
-  --cl-blue-strong: #5b4f9e;
-  --cl-sky: #e1afd1;
-  --cl-green: #18a779;
-  --cl-green-strong: #0f8a63;
+  --cl-navy: #1d1d1f;
+  --cl-navy-soft: #2c2c2e;
+  --cl-blue: #0071e3;
+  --cl-blue-strong: #0058b0;
+  --cl-sky: #d2d2d7;
+  --cl-green: #30a46c;
+  --cl-green-strong: #1f7a4d;
 
   /* ---- Surfaces and text ---- */
-  --cl-bg: #fff4f4;
+  --cl-bg: #f5f5f7;
   --cl-surface: #ffffff;
-  --cl-surface-soft: #ffe6e6;
-  --cl-border: #ebd3e3;
-  --cl-border-strong: #d9b8d0;
-  --cl-text: #2a2140;
-  --cl-text-muted: #6b6280;
+  --cl-surface-soft: #f5f5f7;
+  --cl-border: #e8e8ed;
+  --cl-border-strong: #d2d2d7;
+  --cl-text: #1d1d1f;
+  --cl-text-muted: #6e6e73;
   --cl-text-on-dark: #ffffff;
-  --cl-text-on-dark-muted: #d9d0f0;
+  --cl-text-on-dark-muted: #d2d2d7;
 
   /* ---- Tints (backgrounds for badges, chips, highlights) ---- */
-  --cl-blue-50: #f2ecf9;
-  --cl-blue-100: #e4d7f1;
-  --cl-sky-50: #fbe9f3;
+  --cl-blue-50: #f2f7fd;
+  --cl-blue-100: #e5f0fc;
+  --cl-sky-50: #eef5fd;
   --cl-green-50: #e6f6f0;
   --cl-amber-50: #fff6e0;
   --cl-amber-text: #8a5a00;
@@ -64,12 +64,12 @@
   --cl-radius-pill: 999px;
 
   /* ---- Elevation ---- */
-  --cl-shadow-sm: 0 1px 2px rgba(43, 34, 70, 0.05);
-  --cl-shadow-md: 0 1px 2px rgba(43, 34, 70, 0.04), 0 8px 24px rgba(43, 34, 70, 0.06);
-  --cl-shadow-lg: 0 4px 8px rgba(43, 34, 70, 0.06), 0 20px 48px rgba(43, 34, 70, 0.14);
+  --cl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --cl-shadow-md: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+  --cl-shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.06), 0 20px 48px rgba(0, 0, 0, 0.14);
 
   /* ---- Interaction ---- */
-  --cl-ring: 0 0 0 3px rgba(116, 105, 182, 0.35);
+  --cl-ring: 0 0 0 3px rgba(0, 113, 227, 0.35);
   --cl-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --cl-fast: 140ms;
   --cl-base: 220ms;

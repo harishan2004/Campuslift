@@ -91,7 +91,7 @@
 .cl-btn--primary {
   background: var(--cl-blue);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(116, 105, 182, 0.28);
+  box-shadow: 0 6px 16px rgba(0, 113, 227, 0.28);
 }
 
 .cl-btn--primary:hover:not(:disabled) {
@@ -281,7 +281,7 @@
 .cl-badge--blue { background: var(--cl-blue-50); color: var(--cl-blue-strong); }
 .cl-badge--green { background: var(--cl-green-50); color: var(--cl-green-strong); }
 .cl-badge--amber { background: var(--cl-amber-50); color: var(--cl-amber-text); }
-.cl-badge--sky { background: var(--cl-sky-50); color: #5b4f9e; }
+.cl-badge--sky { background: var(--cl-sky-50); color: #0058b0; }
 
 .cl-chip {
   display: inline-flex;
@@ -358,7 +358,7 @@ textarea.cl-input {
 }
 
 .cl-input::placeholder {
-  color: #8b819f;
+  color: #86868b;
 }
 
 .cl-input:focus {
@@ -394,7 +394,7 @@ textarea.cl-input {
 }
 
 .cl-search input::placeholder {
-  color: #8b819f;
+  color: #86868b;
 }
 
 .cl-search input:focus {
@@ -522,7 +522,7 @@ textarea.cl-input {
   display: grid;
   place-items: center;
   padding: var(--cl-space-4);
-  background: rgba(43, 34, 70, 0.55);
+  background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(3px);
   animation: cl-fade var(--cl-base) var(--cl-ease);
 }
