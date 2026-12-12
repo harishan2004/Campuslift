@@ -2,9 +2,9 @@ import Icon from './Icon'
 
 // Ordered journey steps: DISCOVER -> TEAM -> BUILD -> SHOWCASE -> GROW.
 // steps: [{ key, label, hint? }]; `current` is the index of the active step.
-export default function Stepper({ steps, current = 0, label = 'Progress' }) {
+export default function Stepper({ steps, current = 0, label = 'Progress', horizontal = false }) {
   return (
-    <ol className="cl-stepper" aria-label={label}>
+    <ol className={`cl-stepper ${horizontal ? 'cl-stepper--row' : ''}`.trim()} aria-label={label}>
       {steps.map((step, index) => {
         const state = index < current ? 'done' : index === current ? 'current' : 'todo'
         return (

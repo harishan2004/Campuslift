@@ -22,6 +22,7 @@ const MentorConnect = lazy(() => import('./MentorConnect'))
 const DashboardPage = lazy(() => import('./pages/Dashboard/DashboardPage'))
 const NotFound = lazy(() => import('./pages/NotFound/NotFound'))
 const HomePage = lazy(() => import('./pages/Home/HomePage'))
+const CommandCenter = lazy(() => import('./pages/CommandCenter/CommandCenter'))
 const ProfilePage = lazy(() => import('./pages/Profile/ProfilePage'))
 const NetworkPage = lazy(() => import('./pages/Network/NetworkPage'))
 const CirclesPage = lazy(() => import('./pages/Circles/CirclesPage'))
@@ -324,7 +325,8 @@ function AppLayout() {
       <main className="cl-container" id="main">
         <Suspense fallback={<PageLoader />}>
           <Routes>
-            <Route path="/" element={<HomePage user={user} />} />
+            <Route path="/" element={<CommandCenter user={user} />} />
+            <Route path="/feed" element={<HomePage user={user} />} />
             <Route path="/dashboard" element={<DashboardPage user={user} />} />
             <Route path="/register" element={<Register />} />
             <Route path="/design" element={<DesignSystem />} />

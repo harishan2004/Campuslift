@@ -14,6 +14,7 @@ export const MESSAGES_NAV = { to: '/messages', label: 'Messages', icon: 'message
 
 // Existing CampusLift tools, grouped under "Grow".
 export const GROW_NAV = [
+  { to: '/feed', label: 'Campus Feed', icon: 'message' },
   { to: '/skills', label: 'Skill Builder', icon: 'book' },
   { to: '/career', label: 'CareerAI', icon: 'sparkle' },
   { to: '/scholarships', label: 'Scholarships', icon: 'cap' },
