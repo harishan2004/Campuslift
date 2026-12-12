@@ -30,6 +30,11 @@ const RidesPage = lazy(() => import('./pages/Rides/RidesPage'))
 const MessagesPage = lazy(() => import('./pages/Messages/MessagesPage'))
 const NotificationsPage = lazy(() => import('./pages/Notifications/NotificationsPage'))
 // Internal design-system preview (not linked from the navigation)
+const MissionsPage = lazy(() => import('./pages/Missions/MissionsPage'))
+const MissionDetail = lazy(() => import('./pages/Missions/MissionDetail'))
+const PostMission = lazy(() => import('./pages/Missions/PostMission'))
+const MyMissions = lazy(() => import('./pages/Missions/MyMissions'))
+const AdminMissions = lazy(() => import('./pages/Missions/AdminMissions'))
 const DesignSystem = lazy(() => import('./pages/DesignSystem/DesignSystem'))
 
 function PageLoader({ label = 'Loading' }) {
@@ -323,6 +328,11 @@ function AppLayout() {
             <Route path="/dashboard" element={<DashboardPage user={user} />} />
             <Route path="/register" element={<Register />} />
             <Route path="/design" element={<DesignSystem />} />
+            <Route path="/missions" element={<MissionsPage />} />
+            <Route path="/missions/new" element={<PostMission user={user} />} />
+            <Route path="/missions/mine" element={<MyMissions user={user} />} />
+            <Route path="/missions/admin" element={<AdminMissions user={user} />} />
+            <Route path="/missions/:missionId" element={<MissionDetail user={user} />} />
             <Route path="/profile" element={<ProfilePage user={user} />} />
             <Route path="/profile/:studentId" element={<ProfilePage user={user} />} />
             <Route path="/network" element={<NetworkPage />} />
