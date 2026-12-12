@@ -1,0 +1,25 @@
+@import '../CommandCenter/CommandCenter.css';
+
+.cl-journey__bar { display: flex; flex-wrap: wrap; gap: var(--cl-space-2); }
+.cl-journey__grid { display: grid; gap: var(--cl-space-6); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1024px) { .cl-journey__grid { grid-template-columns: minmax(0, 1fr) 340px; } }
+.cl-journey__col { display: grid; gap: var(--cl-space-6); min-width: 0; }
+.cl-journey__cards { display: grid; gap: var(--cl-space-3); margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.cl-journey__card { display: grid; gap: var(--cl-space-2); align-content: start; padding: var(--cl-space-4); border: 1px solid var(--cl-border); border-radius: var(--cl-radius-lg); background: var(--cl-surface); }
+.cl-journey__card > .cl-badge { justify-self: start; }
+.cl-journey__card h3 { margin: 0; font-size: var(--cl-text-md); }
+.cl-journey__card p { margin: 0; font-size: var(--cl-text-sm); color: var(--cl-text-muted); }
+.cl-journey__list { display: grid; gap: var(--cl-space-2); margin: 0; padding: 0; list-style: none; }
+.cl-journey__list li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cl-space-2) var(--cl-space-3); padding: var(--cl-space-3) var(--cl-space-4); border: 1px solid var(--cl-border); border-radius: var(--cl-radius-md); background: var(--cl-surface); font-size: var(--cl-text-sm); }
+.cl-journey__list li span { color: var(--cl-text-muted); }
+.cl-journey__stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--cl-space-2); }
+
+.cl-portfolio { display: grid; gap: var(--cl-space-6); padding: var(--cl-space-6); border: 1px solid var(--cl-border); border-radius: var(--cl-radius-xl); background: var(--cl-surface); box-shadow: var(--cl-shadow-sm); }
+.cl-portfolio h1 { margin: 0; font-size: var(--cl-text-2xl); }
+.cl-portfolio h2 { margin: 0 0 var(--cl-space-3); font-size: var(--cl-text-lg); }
+.cl-portfolio p { margin: 0; line-height: 1.6; }
+.cl-portfolio__head { display: flex; flex-wrap: wrap; gap: var(--cl-space-4); align-items: center; padding-bottom: var(--cl-space-5); border-bottom: 1px solid var(--cl-border); }
+
+@media print {
+  .cl-topnav, .cl-tabbar, .cl-footer, .cl-journey__bar, .cl-demo-note { display: none !important; }
+}

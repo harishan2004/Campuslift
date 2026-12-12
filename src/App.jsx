@@ -36,6 +36,8 @@ const MissionDetail = lazy(() => import('./pages/Missions/MissionDetail'))
 const PostMission = lazy(() => import('./pages/Missions/PostMission'))
 const MyMissions = lazy(() => import('./pages/Missions/MyMissions'))
 const AdminMissions = lazy(() => import('./pages/Missions/AdminMissions'))
+const JourneyPage = lazy(() => import('./pages/Journey/JourneyPage'))
+const PortfolioPage = lazy(() => import('./pages/Journey/PortfolioPage'))
 const DesignSystem = lazy(() => import('./pages/DesignSystem/DesignSystem'))
 
 function PageLoader({ label = 'Loading' }) {
@@ -335,6 +337,8 @@ function AppLayout() {
             <Route path="/missions/mine" element={<MyMissions user={user} />} />
             <Route path="/missions/admin" element={<AdminMissions user={user} />} />
             <Route path="/missions/:missionId" element={<MissionDetail user={user} />} />
+            <Route path="/journey" element={<JourneyPage />} />
+            <Route path="/journey/portfolio" element={<PortfolioPage />} />
             <Route path="/profile" element={<ProfilePage user={user} />} />
             <Route path="/profile/:studentId" element={<ProfilePage user={user} />} />
             <Route path="/network" element={<NetworkPage />} />

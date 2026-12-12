@@ -18,7 +18,7 @@ const ACTIONS = [
   { to: '/missions', icon: 'target', title: 'Explore Missions', text: 'Real challenges to build and prove your skills.', tone: 'blue' },
   { to: '/discover', icon: 'users', title: 'Find Teammates', text: 'Meet students with the skills your project needs.', tone: 'green' },
   { to: '/opportunities', icon: 'briefcase', title: 'Discover Opportunities', text: 'Internships, scholarships and programmes.', tone: 'violet' },
-  { to: '/profile', icon: 'award', title: 'Track My Progress', text: 'Your journey, projects and achievements.', tone: 'amber' },
+  { to: '/journey', icon: 'award', title: 'Track My Progress', text: 'Your journey, projects and achievements.', tone: 'amber' },
 ]
 
 const JOURNEY = [
