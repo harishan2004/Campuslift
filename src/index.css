@@ -8,24 +8,24 @@
   color-scheme: light;
 
   /* Dashboard palette */
-  --navy: #101D35;
-  --teal: #42B6F5;
-  --background: #F5F7FB;
+  --navy: #2b2246;
+  --teal: #ad88c6;
+  --background: #fff4f4;
   --white: #FFFFFF;
-  --text: #17233B;
-  --muted: #718096;
-  --border: #E6ECF4;
-  --blue-soft: #DCEFFF;
+  --text: #2b2246;
+  --muted: #6b6280;
+  --border: #ebd3e3;
+  --blue-soft: #f2ecf9;
 
   /* Shared module palette */
-  --campus-ink: #0b1c2d;
-  --campus-ink-soft: #123b50;
+  --campus-ink: #2b2246;
+  --campus-ink-soft: #3d3470;
   --campus-teal-strong: #087f72;
   --campus-mint: #55d6c2;
-  --campus-muted: #71808b;
-  --campus-border: #e4ebef;
+  --campus-muted: #6b6280;
+  --campus-border: #ebd3e3;
   --campus-surface: #ffffff;
-  --campus-surface-soft: #f0f4f6;
+  --campus-surface-soft: #fbeef3;
 
   /* Shared interaction and shape tokens */
   --focus-ring: 0 0 0 3px rgba(66, 182, 245, 0.22);
@@ -96,7 +96,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid #1685C5;
+  outline: 3px solid #7469b6;
   outline-offset: 2px;
 }
 

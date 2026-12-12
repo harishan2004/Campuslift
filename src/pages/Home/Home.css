@@ -64,7 +64,7 @@
   text-decoration: none;
 }
 
-.cl-profilecard__name:hover { color: var(--cl-blue); }
+.cl-profilecard__name:hover { color: var(--cl-blue-strong); }
 
 .cl-profilecard__headline,
 .cl-profilecard__school {
@@ -90,7 +90,7 @@
   text-decoration: none;
 }
 
-.cl-profilecard__stat strong { color: var(--cl-blue); }
+.cl-profilecard__stat strong { color: var(--cl-blue-strong); }
 .cl-profilecard__stat:hover { text-decoration: underline; }
 
 .cl-profilecard.is-compact .cl-profilecard__cover { height: 36px; }
@@ -195,7 +195,7 @@
 
 .cl-composer__action:hover { background: var(--cl-surface-soft); color: var(--cl-text); }
 .cl-composer__action:focus-visible { outline: none; box-shadow: var(--cl-ring); }
-.cl-composer__action .cl-icon { color: var(--cl-blue); }
+.cl-composer__action .cl-icon { color: var(--cl-blue-strong); }
 
 /* From tablet width the five actions share the row, icon above label */
 @media (min-width: 561px) {
@@ -264,7 +264,7 @@
   text-decoration: none;
 }
 
-.cl-post__name:hover { color: var(--cl-blue); text-decoration: underline; }
+.cl-post__name:hover { color: var(--cl-blue-strong); text-decoration: underline; }
 
 .cl-post__sub { color: var(--cl-text-muted); font-size: var(--cl-text-xs); line-height: 1.4; }
 
@@ -278,7 +278,7 @@
   font-size: var(--cl-text-xs);
 }
 
-.cl-post__community { color: var(--cl-blue); font-weight: 600; text-decoration: none; }
+.cl-post__community { color: var(--cl-blue-strong); font-weight: 600; text-decoration: none; }
 .cl-post__community:hover { text-decoration: underline; }
 
 .cl-post__text {
@@ -293,7 +293,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--cl-blue);
+  color: var(--cl-blue-strong);
   font-family: var(--cl-font);
   font-size: inherit;
   font-weight: 600;
@@ -349,7 +349,7 @@
 
 .cl-act:hover { background: var(--cl-surface-soft); color: var(--cl-text); }
 .cl-act:focus-visible { outline: none; box-shadow: var(--cl-ring); }
-.cl-act.is-on { color: var(--cl-blue); }
+.cl-act.is-on { color: var(--cl-blue-strong); }
 .cl-act.is-on .cl-icon { fill: currentColor; }
 .cl-act:active .cl-icon { transform: scale(1.2); }
 .cl-act .cl-icon { transition: transform var(--cl-fast) var(--cl-ease); }
@@ -401,7 +401,7 @@
 .cl-attach__date b,
 .cl-datechip b { font-size: var(--cl-text-xl); color: var(--cl-text); }
 .cl-attach__date small,
-.cl-datechip small { color: var(--cl-blue); font-size: var(--cl-text-xs); font-weight: 700; letter-spacing: 0.06em; }
+.cl-datechip small { color: var(--cl-blue-strong); font-size: var(--cl-text-xs); font-weight: 700; letter-spacing: 0.06em; }
 .cl-datechip { width: 44px; height: 48px; }
 .cl-datechip b { font-size: var(--cl-text-lg); }
 
@@ -421,14 +421,14 @@
   bottom: var(--cl-space-3);
   padding: 4px 10px;
   border-radius: var(--cl-radius-pill);
-  background: rgba(16, 27, 53, 0.45);
+  background: rgba(43, 34, 70, 0.45);
   color: #fff;
   font-size: var(--cl-text-xs);
   font-weight: 600;
 }
 
-.cl-media--ocean { background: linear-gradient(135deg, #101b35, #4169e1); color: #fff; }
-.cl-media--sky { background: linear-gradient(135deg, #4169e1, #63b3ed); color: #fff; }
+.cl-media--ocean { background: linear-gradient(135deg, #2b2246, #7469b6); color: #fff; }
+.cl-media--sky { background: linear-gradient(135deg, #7469b6, #e1afd1); color: #fff; }
 .cl-media--sunset { background: linear-gradient(135deg, #d9663d, #f2b36b); color: #fff; }
 .cl-media--forest { background: linear-gradient(135deg, #0f8a63, #4cc9a0); color: #fff; }
 .cl-media--violet { background: linear-gradient(135deg, #4b3fb3, #8f7ff0); color: #fff; }
@@ -473,7 +473,7 @@
   text-decoration: none;
 }
 
-a.cl-person__name:hover { color: var(--cl-blue); text-decoration: underline; }
+a.cl-person__name:hover { color: var(--cl-blue-strong); text-decoration: underline; }
 
 .cl-person__headline {
   display: -webkit-box;
@@ -495,7 +495,7 @@ a.cl-person__name:hover { color: var(--cl-blue); text-decoration: underline; }
   margin-top: var(--cl-space-4);
   padding-top: var(--cl-space-3);
   border-top: 1px solid var(--cl-border);
-  color: var(--cl-blue);
+  color: var(--cl-blue-strong);
   font-size: var(--cl-text-sm);
   font-weight: 600;
   text-align: center;

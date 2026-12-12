@@ -19,7 +19,7 @@
 .cl-chat__head > div { display: grid; min-width: 0; }
 .cl-chat__head small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cl-chat__name { font-weight: 700; color: var(--cl-text); }
-.cl-chat__name:hover { color: var(--cl-blue); }
+.cl-chat__name:hover { color: var(--cl-blue-strong); }
 .cl-chat__back { display: none; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--cl-text); cursor: pointer; }
 .cl-chat__back:hover { background: var(--cl-surface-soft); }
 .cl-chat__messages { display: flex; flex: 1; flex-direction: column; gap: var(--cl-space-2); margin: 0; padding: var(--cl-space-4); overflow-y: auto; list-style: none; background: var(--cl-bg); }

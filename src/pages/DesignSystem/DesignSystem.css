@@ -9,7 +9,7 @@
 .ds-hero {
   padding: var(--cl-space-8);
   border-radius: var(--cl-radius-xl);
-  background: linear-gradient(135deg, var(--cl-navy), #1d3a78);
+  background: linear-gradient(135deg, var(--cl-navy), #5b4f9e);
   color: var(--cl-text-on-dark);
 }
 

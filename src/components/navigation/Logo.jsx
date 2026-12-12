@@ -7,8 +7,8 @@ export default function Logo({ light = false }) {
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
         <defs>
           <linearGradient id="cl-logo-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#4169e1" />
-            <stop offset="1" stopColor="#63b3ed" />
+            <stop offset="0" stopColor="#7469b6" />
+            <stop offset="1" stopColor="#ad88c6" />
           </linearGradient>
         </defs>
         <rect width="34" height="34" rx="10" fill="url(#cl-logo-grad)" />

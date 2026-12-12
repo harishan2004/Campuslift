@@ -5,7 +5,7 @@
 .cl-mod { display: grid; gap: var(--cl-space-4); max-width: 1128px; margin: 0 auto; min-width: 0; }
 
 .cl-phead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--cl-space-4); padding: var(--cl-space-5) var(--cl-space-6); border-radius: var(--cl-radius-xl); color: #fff; background: linear-gradient(120deg, var(--cl-navy), var(--cl-blue)); position: relative; overflow: hidden; }
-.cl-phead::after { content: ''; position: absolute; right: -60px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(99, 179, 237, 0.35), transparent 70%); pointer-events: none; }
+.cl-phead::after { content: ''; position: absolute; right: -60px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(225, 175, 209, 0.35), transparent 70%); pointer-events: none; }
 .cl-phead__text { position: relative; max-width: 620px; }
 .cl-phead__eyebrow { margin: 0 0 var(--cl-space-1); font-size: var(--cl-text-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cl-sky); }
 .cl-phead__title { margin: 0; font-size: var(--cl-text-2xl); letter-spacing: -0.02em; color: #fff; }
